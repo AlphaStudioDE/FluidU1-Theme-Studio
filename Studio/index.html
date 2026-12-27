@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>FluidU1 Theme Studio</title><link rel="stylesheet" href="style.css">
+<template id="rowGlyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg></template>
+<header><b><i>F</i> FluidU1 <strong>Theme Studio</strong></b><button id="releaseInfo" title="Compatibility and SDK">SDK</button><button id="mcpOpen" aria-haspopup="dialog" title="Local AI assistant via MCP">AI · MCP</button><output id="savedState" aria-live="polite"></output><span></span><button id="open">Open</button><input id="file" hidden type="file" accept=".json"><button id="side">Switch side</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="save">Save project</button><button class="primary" id="export">Export for review ↗</button></header>
+<main><aside><h3>Workspace</h3><input id="name" maxlength="48" aria-label="Theme name"><h3>Screen</h3><select id="page" aria-label="Screen"></select><button id="artOpen">Artwork &amp; motion…</button><h3>Navigation · all screens</h3><div class="pair"><button id="allLeft">← Left</button><button id="allRight">Right →</button></div><button id="railOpen">Size and space buttons…</button><div id="homeLayouts"><h3>Reset Home layout</h3><div class="pair"><button id="singleHome">Side rail</button><button id="splitHome">Both sides</button></div><div class="pair"><button id="topHome">Top bar</button><button id="bottomHome">Bottom bar</button></div><div class="pair"><button id="toolsLeftHome">Tools left</button><button id="toolsRightHome">Tools right</button></div><button id="stackHome">Stack filament controls</button></div><h3>Layers</h3><label class="multi"><input id="multi" type="checkbox">Select multiple</label><div id="layers"></div><button id="add">Restore missing controls</button><h3>Colours</h3><button id="paletteOpen">Replace colour…</button><button id="contrastOpen">Check contrast…</button><h3>Quick fill · all screens</h3><select id="preset" aria-label="Single colour preset"><option disabled selected>Choose a flat palette…</option><option>Graphite</option><option>Marine</option><option>Ember</option></select><p>Shift-click to group layers. Drag freely. Hold Alt to ignore alignment guides. Arrow keys move a selection by 1 px.</p></aside>
+<section><nav><button id="edit" class="active">Design</button><button id="play">▶ Simulate</button><button id="looks">Colours</button><button id="versions">Compare</button><span></span><select id="scenario" aria-label="Simulated state"><option>Ready</option><option>Heating</option><option>Printing</option><option>Paused</option><option>Completed</option><option>Runout</option><option>Error</option></select><select id="lang" aria-label="Preview language"><option>EN</option><option>PL</option><option>DE</option></select></nav>
+<div id="space"><div id="outer"><div id="screen"></div></div></div>
+<footer><button id="checkLayout">Check</button><span id="status" role="status"></span><button id="minus" aria-label="Zoom out">−</button><button id="zoom" title="Fit to window" aria-label="Fit to window"></button><button id="plus" aria-label="Zoom in">+</button></footer></section>
+<aside><h3>Inspector</h3><h2 id="title"></h2><div id="props"></div><h3>Canvas</h3><label>Background<input type="color" id="bg"></label><label>Accent<input type="color" id="accent"></label><p id="hint"></p></aside></main>
+<dialog id="problems" aria-labelledby="checkTitle">
+<h2 id="checkTitle">Layout check</h2>
+<p id="checkHelp"></p><div id="issueList"></div>
+<div class="row"><button id="resetPage">Restore screen geometry</button><button id="checkClose">Close</button></div>
+</dialog>
+<dialog id="workbench" aria-labelledby="benchTitle">
+<div class="benchHead"><h2 id="benchTitle"></h2><button id="benchClose" aria-label="Close preview">×</button></div>
+<div id="benchBody"></div>
+</dialog>
+<dialog id="share" aria-labelledby="shareTitle">
+<h2 id="shareTitle">Prepare a GitHub submission</h2>
+<p>Studio stays offline. In your community fork choose Add file → Create new file.</p>
+<label>Theme ID<input id="shareId" maxlength="48" autocomplete="off"></label>
+<label>Version<input id="shareVersion" maxlength="17" value="1.0.0" autocomplete="off"></label>
+<p>For updates keep the ID, increase the version and leave the old file in place.</p>
+<label for="sharePath">1. Paste this path into the file name field</label>
+<input id="sharePath" readonly>
+<button id="copyPath">Copy path</button>
+<label for="shareBody">2. Paste the project into the file editor</label>
+<textarea id="shareBody" rows="3" readonly spellcheck="false"></textarea>
+<button id="copyBody">Copy project</button>
+<p>3. Commit this one file and open a pull request. Put screenshots in the description.</p>
+<p role="status" id="shareStatus"></p>
+<div class="pair"><button id="shareSave">Download JSON</button><button id="shareClose">Close</button></div>
+</dialog>
+<dialog id="mcpDialog" aria-labelledby="mcpTitle">
+ <div class="mcpHead"><h2 id="mcpTitle">AI assistant</h2><output id="mcpState">Offline</output><span></span><button id="mcpClose" autofocus>Close</button></div>
+ <div id="mcpSetup">
+  <p>Connect an MCP client running on this computer. You decide what it can see and review every edit before it takes effect.</p>
+  <div class="mcpGrid">
+   <div><h3>01 · Set up your client</h3>
+    <p id="mcpSdkHint">Save the matching SDK in a private, writable folder. Use Node.js 22 LTS or later.</p>
+    <button id="mcpSdk">Save sdk.js</button>
+    <label>Client format<select id="mcpFormat"><option value="json">MCP JSON</option><option value="toml">Codex TOML</option></select></label>
+    <input id="mcpPath" type="text" spellcheck="false" placeholder="Absolute path to sdk.js" aria-label="Absolute path to sdk.js">
+    <textarea id="mcpSnippet" rows="5" spellcheck="false" readonly aria-label="Client configuration"></textarea>
+    <div class="row"><button id="mcpCopy">Copy command</button><small id="mcpCopyStatus" role="status"></small></div>
+    <p id="mcpConfigHint"></p>
+   </div>
+   <div><h3>02 · Connect this project</h3>
+    <p>Start the server in your client. Choose the <b>FluidU1-MCP</b> folder it creates beside sdk.js. Allow file access only to that folder.</p>
+    <button id="mcpFolder">Choose connection folder…</button>
+    <label>Local session<select id="mcpSessions" disabled><option>No session selected</option></select></label>
+    <label>Access<select id="mcpAccess"><option value="read">Read only</option><option value="review">Propose edits</option></select></label>
+    <p id="mcpPrivacy">Only connect a client you trust. It receives positions, colours and graphics costs. Your AI provider may process this data. Custom text, images and fonts stay out of MCP replies.</p>
+    <button class="primary" id="mcpConnect" disabled>Connect</button>
+   </div>
+  </div>
+ </div>
+ <div id="mcpLive" hidden>
+  <div class="row"><span id="mcpClient"></span><button id="mcpDisconnect">Disconnect</button></div>
+  <div id="mcpWaiting"><h3>Ask in your AI client</h3><p id="mcpExample"></p><p>Keep this tab open. You can close this panel and continue designing. Opening a different file or reloading Studio ends the connection.</p><button id="mcpReviewNow" class="primary" hidden>Review proposal</button></div>
+  <div id="mcpReview" hidden>
+   <div class="row"><h3>Compare designs</h3><span></span><select id="mcpScene" aria-label="Compare screen"></select></div>
+   <div class="mcpGrid"><div><h4>Current</h4><div class="mcpShot" id="mcpBefore"></div></div><div><h4>Proposed</h4><div class="mcpShot" id="mcpAfter"></div></div></div>
+   <div id="mcpReport"></div>
+   <div id="mcpDelta" tabindex="0" aria-label="All proposed changes"></div>
+   <div class="row"><span>Apply as one undoable edit</span><button id="mcpReject">Reject</button><button id="mcpApply" class="primary">Apply changes</button></div>
+  </div>
+ </div>
+ <p id="mcpNotice" role="status"></p>
+</dialog>
+<dialog id="release" aria-labelledby="releaseTitle">
+<h2 id="releaseTitle">FluidU1 Theme Studio</h2>
+<p id="releaseSummary"></p>
+<div id="releaseStatus" role="status"></div>
+<p id="projectStatus"></p>
+<div role="group" id="printerMatch" aria-label="Firmware version check">
+<label for="printerVersion">FluidU1 version on your printer</label>
+<input id="printerVersion" placeholder="e.g. 1.0.18" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="matchHint">
+<p id="matchHint" role="status"></p>
+</div>
+<details id="upgradeGuide">
+<summary>How to update Studio and the SDK</summary>
+<ol>
+<li>Save your project as JSON. Disconnect any AI assistant.</li>
+<li>With signed updates enabled, restart the desktop app. For an offline copy, extract the matching Creator Kit into a new folder and open Studio.html.</li>
+<li>Check the target version here. Open your saved JSON, preview changed screens and save a new copy.</li>
+<li>For MCP, use the matching sdk.js, update its path in the client and restart the client.</li>
+</ol>
+</details>
+<p id="sdkIncluded" hidden>The matching SDK is already in this folder. Copy <b>sdk.js</b> and <b>SDK.md</b> next to your project.</p>
+<div class="row"><button id="getSdk" class="primary">Save SDK</button><button id="getProfile">Save GUI profile</button><button id="closeRelease">Close</button></div>
+</dialog>
+<dialog id="scope" aria-labelledby="scopeTitle">
+<h2 id="scopeTitle">Printer layout report</h2>
+<p id="scopeStatus"></p>
+<div id="scopeRows"></div>
+<p>Changes are measured against the original Graphite layout. Positions and sizes count once per component. Select a screen to edit it.</p>
+<p>FluidU1 supplies live values, translated labels and action behaviour. Alerts, recovery and system dialogs keep their original controls. The simulator uses sample data.</p>
+<button id="scopeClose">Close</button>
+</dialog>
+<dialog id="contrast" aria-labelledby="contrastTitle">
+<h2 id="contrastTitle">Text and icon contrast</h2>
+<p id="contrastInfo"></p>
+<div id="contrastRows"></div>
+<p>Checks normal colours on each surface. Selected states, images and printer labels may differ.</p>
+<div class="pair"><button id="contrastCancel">Close</button><button id="contrastApply">Lighten text and icons</button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="paletteTitle">
+<h2 id="paletteTitle">Replace colour</h2>
+<label>Change<select id="paletteType"><option value="fill">Surfaces</option><option value="ink">Text and icons</option></select></label>
+<label>Scope<select id="paletteScope"><option value="page">Current screen</option><option value="all">All screens</option></select></label>
+<div id="paletteList" aria-label="Existing colours"></div>
+<label>Replace with<input type="color" id="paletteColor"></label>
+<p id="paletteResult" aria-live="polite"></p>
+<div class="pair"><button id="paletteCancel">Cancel</button><button id="paletteApply">Apply</button></div>
+</dialog>
+<dialog id="rail"><h2>Navigation · all screens</h2>
+<div class="railBody"><div id="railPreview"></div><div>
+<label>Width <input type="number" id="railW" min="44" max="56"></label>
+<label>Height <input type="number" id="railH" min="40" max="64"></label>
+<label>Gap <input type="number" id="railGap" min="0" max="30"></label>
+<label>Position <select id="railAnchor"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select></label>
+<p>Use this screen’s button order. Each screen keeps its side and colours.</p>
+<p id="railInfo" role="status"></p>
+<div class="pair"><button id="railCancel">Cancel</button><button id="railApply">Apply</button></div>
+</div></div></dialog>
+<dialog id="library"><h2>Missing controls</h2><div id="choices"></div><button id="close">Close</button></dialog>
+<script src="sdk.js"></script><script src="app.js"></script></html>
