@@ -422,11 +422,11 @@ function settingsOptions(container){
  const reset=node("button",container,"Reset preview options");
  reset.onclick=()=>{hiddenPreview.clear();previewRecovery=false;settingsOffsets[1]=settingsOffsets[2]=0;render()}
 }
-let settingsDepth=0,settingsOffsets=[0,0,0];
-function resetSettingsPreview(){settingsDepth=0;settingsOffsets=[0,0,0]}
+let themeSection=-1,settingsDepth=0,settingsOffsets=[0,0,0];
+function resetSettingsPreview(){themeSection=-1;settingsDepth=0;settingsOffsets=[0,0,0]}
 function settingsExample(el,a){
  const plugins=settingsDepth===2,lang=$("lang").selectedIndex;
- const ids=plugins?pluginOrder(a).filter(id=>id!==5||!hiddenPreview.has("audio")):
+ const ids=plugins?pluginOrder(a).filter(id=>id!==6&&(id!==5||!hiddenPreview.has("audio"))):
   labsOrder(a).filter(id=>!hiddenPreview.has(id));
  if(previewRecovery){if(plugins)ids.push(-1);else ids.unshift(-1)}
  const names=plugins?pluginLabels():labsLabels();
@@ -487,16 +487,43 @@ function settingGlyph(row,id){
 function settingsPanel(el,a){
  if(sim&&settingsDepth)return settingsExample(el,a);
  const lang=$("lang").value,fill=FluidThemes.mix(a.fill,doc.bg,a.opacity);
+ const tiles=doc.art?.design?.settings===3;
+ const section=sim&&el.parentElement===$("screen")?themeSection:-1;
+ if(tiles&&section===-1){
+  const title=node("div",el,{EN:"Settings",PL:"Ustawienia",DE:"Einstellungen"}[lang]);
+  Object.assign(title.style,{position:"absolute",left:"14px",top:"10px",fontSize:"22px"});
+  const opt=doc.art.design,colors=["#c19cff","#83c5ff","#dafb55","#ffac68","#ff86ac","#e0ebf4"];
+  if(opt.tileStyle)el.style.background=doc.bg;
+  [...settingGroups[lang],settingLabels[lang][1]].forEach((name,n)=>{
+   const slot=opt.tileOrder?opt.tileOrder.indexOf(n):n;
+   const tile=node("div",el,null,"sectionTile");
+   tile.dataset.category=n;
+   if(opt.tileStyle)tile.style.boxShadow="inset 0 0 0 1px "+a.ink+"28";
+   Object.assign(tile.style,{position:"absolute",left:8+(slot%3)*137+"px",top:52+Math.floor(slot/3)*132+"px",width:"131px",height:"125px",borderRadius:corners(opt.tileCorners,16),background:opt.tileStyle?a.fill:colors[n],color:opt.tileStyle?a.ink:"#18202a",textAlign:"left"});
+   settingGlyph(tile,[0,7,11,16,19,1][n]);
+   if(opt.tileStyle&&tile.firstElementChild)tile.firstElementChild.style.color=opt.tileStyle===1?colors[n]:doc.accent;
+   const t=node("span",tile,name);
+   Object.assign(t.style,{position:"absolute",bottom:"18px",left:"9px",width:"113px",overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"});
+   if(sim)tile.onclick=()=>{if(n===5)settingsDepth=1;else themeSection=n;settingsOffsets[0]=0;draw()}
+  });
+  return
+ }
  const ink=a.ink.toLowerCase()==="#ffffff"?"#e9f0f3":FluidThemes.accent(a.ink);
  const header=node("div",el,{EN:"Settings",PL:"Ustawienia",DE:"Einstellungen"}[lang]);
  Object.assign(header.style,{position:"absolute",inset:"0 0 auto",height:"48px",lineHeight:"48px",fontSize:"22px",fontWeight:"650",textAlign:"left",paddingLeft:"18px",color:ink,borderBottom:"1px solid #35434a"});
+ if(tiles){
+  header.textContent="‹ "+settingGroups[lang][section];
+  header.onclick=()=>{themeSection=-1;draw()}
+ }
  const list=node("div",el);
  list.dataset.settingsList="";
  Object.assign(list.style,{position:"absolute",inset:"48px 0 0",overflowY:sim?"auto":"hidden",overflowX:"hidden",scrollbarWidth:"none",background:doc.bg,padding:"8px 0 12px 12px",textAlign:"left",fontSize:"16px",touchAction:"pan-y"});
  let target,last=-1,card;
+ if(tiles){card=node("div",list);Object.assign(card.style,{width:"396px",borderRadius:"16px",overflow:"hidden",background:section===4?"#2a363d":fill})}
  for(const id of [...preferenceOrder(a),19]){
   const group=id<6?0:id<10?1:id<15?2:id<19?3:4;
-  if(group!==last){
+  if(tiles&&(id===1||group!==section))continue;
+  if(!tiles&&group!==last){
    const heading=node("div",list,settingGroups[lang][group]);
    Object.assign(heading.style,{height:"31px",lineHeight:"24px",marginTop:last<0?"0":"18px",paddingLeft:"8px",color:"#a3b4bd"});
    card=node("div",list);
@@ -538,7 +565,7 @@ function arrangeRows(a,key,labels,source){
  modal.setAttribute("aria-label",title);
  node("h2",modal,title);
  node("p",modal,"Drag a tile to its new position or focus it and use Alt + arrow keys. "+
-  (plugins?"Unavailable plugins are skipped. The recovery action stays last.":labs?"Safe start stays first. Unavailable entries are skipped.":"Factory reset stays last."));
+  (plugins?"Bespok3D is a legacy slot for older printers. New builds skip it. Recovery stays last.":labs?"Safe start stays first. Unavailable entries are skipped.":"Factory reset stays last."));
  const board=node("div",modal,null,"sortBoard");
  const cols=labs?3:2;
  board.style.gridTemplateColumns="repeat("+cols+", minmax(0, 1fr))";
@@ -739,16 +766,19 @@ function toolPreview(el,a,num){
  const mark=part("toolMark","",(narrow?Math.floor(a.w/2):24)-mw/2,(narrow?58:short?43:45)+(active?0:2),mw,active?6:3,0);
  Object.assign(mark.style,{background:active?"#56efa2":"#81939f",borderRadius:"3px",boxShadow:active?"inset 0 0 0 1px #163a2b":"none"})
 }
+function corners(n,fallback){return (n?(n-1)*10:fallback)+"px"}
 function homePreview(el,a){
  const [title,value]=info(a),nozzle=a.id==="nozzle",heat=a.id==="temperature";
  const dx=Math.floor((a.w-(nozzle?124:heat?132:136))/2),dy=Math.floor((a.h-128)/2);
  const lang=$("lang").selectedIndex;
  const line=(text,x,y,w,h,px,weight=400)=>{
+  if(a.h<128){y=(y<32?1:y>=76?a.h-26:27)-dy;h=Math.min(h,a.h-53)}
   const div=node("div",el,text);
   Object.assign(div.style,{position:"absolute",left:dx+x+"px",top:dy+y+"px",width:w+"px",height:h+"px",lineHeight:h+"px",fontSize:px+"px",fontWeight:weight,whiteSpace:"nowrap",textAlign:"left",overflow:"hidden",textOverflow:"ellipsis",pointerEvents:"none"});
   return div
  };
  const label=line(title,heat?6:12,heat||nozzle?10:8,heat?120:nozzle?106:112,25,sim?16:a.size);
+ label.classList.add("cardHeading");
  label.style.transformOrigin="left center";
  label.style.transform="scale("+((a.headingUnits||16)/16)+")";
  if(heat){
@@ -756,13 +786,13 @@ function homePreview(el,a){
   const target=["Heating","Printing","Paused","Runout"].includes($("scenario").value)?235:0;
   line(["Set","Cel","Soll"][lang]+" "+target+"°",8,98,116,26,16)
  }else if(nozzle){
-  line(value,12,44,106,34,21,600);
+  line(value,12,44,106,34,21,600).classList.add("cardValue");
   line(["Standard","Standardowa","Standard"][lang],12,98,106,24,16)
  }else{
   const spool=line("",9,39,38,38,0);
   spool.style.borderRadius="50%";
   spool.style.background=spoolFill(tool);
-  line(value,51,40,78,32,21,600);
+  line(value,51,40,78,32,21,600).classList.add("cardValue");
   line(["Loaded","Załadowany","Geladen"][lang],10,84,116,24,16).style.color="#9bd4b8"
  }
 }
@@ -989,6 +1019,10 @@ function inspector(){
   const done=node("button",p,"Clear group");done.onclick=()=>{single(index);$("multi").checked=false;render()};
   node("p",p,"Drag the selection or use arrow keys. Press Esc to clear.");
   return
+ }
+ if(["nozzle","temperature","filament"].includes(a.id)){
+  node("button",p,"Compact · 98 px").onclick=()=>{remember();a.h=98;render()};
+  node("p",p,"Compact filament cards hide the secondary material detail.");
  }
  const note=a.id==="actions"?"FluidU1 controls action labels and colours in every print state.":
  a.id.startsWith("nav")?"The active page uses the accent colour. Icon size follows the printer.":
@@ -1381,6 +1415,13 @@ function comparePrinterVersion(){
  const hint=$("matchHint"),target=studioProfile.firmware;
  const valid=/^(?:0|[1-9]\d{0,4})\.(?:0|[1-9]\d{0,4})\.(?:0|[1-9]\d{0,4})$/.test(version);
  hint.dataset.match=valid?(version===target?"yes":"no"):"";
+ let minimum;
+ try{minimum=FluidThemes.compatibility(doc).minimum}catch{hint.dataset.match="no";hint.textContent="Check the project before comparing versions.";return}
+ if(version==="1.0.19"&&minimum>26){
+  hint.dataset.match="no";
+  hint.textContent="The original 1.0.19 release supports renderer 26. This project needs a newer printer build.";
+  return;
+ }
  if(!version)hint.textContent="Find this in About FluidU1. Studio checks the number locally.";
  else if(!valid)hint.textContent="Enter three numbers separated by dots, for example "+target+".";
  else if(version===target)hint.textContent="Version matches this Studio and SDK. Check the project’s renderer requirement above.";
@@ -1400,7 +1441,7 @@ $("releaseInfo").onclick=()=>{
  ]).get(state)||"Offline edition. No update service configured.";
  try{
   const min=FluidThemes.compatibility(doc).minimum;
-  $("projectStatus").textContent=(min&&min>renderer?"Requires a newer renderer":"Project compatible")+" · Renderer "+renderer+(min?" · Minimum "+min:"")
+  $("projectStatus").textContent=(min&&min>renderer?"Requires a newer renderer":"Compatible with Studio")+" · Renderer "+renderer+(min?" · Minimum "+min:"")
  }catch(e){$("projectStatus").textContent="Project needs review · "+e.message}
  const localFolder=document.scripts[0].src&&location.protocol==="file:";
  $("getSdk").hidden=!!localFolder;
@@ -1492,6 +1533,13 @@ $("file").onchange=async e=>{
   mcpBridge.changed();remember();doc=d;go("Home");
   if(result.changes.length)message("Updated "+result.changes.join(", ")+". Save a copy to keep the original.")
  }catch(err){if(ticket===openGeneration)message("Could not open project · "+err.message,true)}
+};
+$("usbPreview").onclick=()=>{
+ try{
+  if(issues())return message(issues(),true);
+  savePublic("FluidU1.preview",FluidThemes.usbPreview(doc));
+  message("Copy FluidU1.preview to the USB root. On an idle U1 open Themes → Installed → USB. Preview lasts 2 minutes.")
+ }catch(e){message(e.message,true)}
 };
 $("save").onclick=()=>save(false);$("export").onclick=()=>save(true);
 function missingControls(){
@@ -1901,23 +1949,23 @@ function instrumentDigits(matrix,targets){
  return {name:matrix?"Dot matrix":"Seven segment",targets,chars:"0123456789",widths:Array(10).fill(matrix?24:22),alpha:asB64(data)}
 }
 // Render a tightly bounded alphabet here. The printer receives alpha masks only.
-function liveAtlas(family,name,targets,alphabet){
+function liveAtlas(family,name,targets,alphabet,q=1){
  const chosen=Array.from(new Set("0123456789%:-./°"+alphabet)).sort().join("");
- if(chosen.length>192||!/^[\u0021-\u007e\u00b0\u00c0-\u024f\u0370-\u052f]+$/.test(chosen))
+ if(chosen.length>192||!/^[\u0021-\u007e\u00b0\u00c0-\u024f\u0370-\u052f\u05d0-\u05ea\u0621-\u063a\u0641-\u064a\u0660-\u0669\u0e01-\u0e2e\u0e50-\u0e59\u1e00-\u1eff\u3041-\u3096\u30a1-\u30fa\u4e00-\u9fff\uac00-\ud7a3]+$/.test(chosen))
   throw Error("Choose up to 192 letters, digits and punctuation. Other scripts keep the system font.");
- const c=artCanvas(32,36),ctx=c.getContext("2d",{willReadFrequently:true});
- const widths=[],out=new Uint8Array(chosen.length*1152);
+ const c=artCanvas(32*q,36*q),ctx=c.getContext("2d",{willReadFrequently:true});
+ ctx.scale(q,q);const cell=q*q*1152,widths=[],out=new Uint8Array(chosen.length*cell);
  ctx.font="29px "+family;ctx.textBaseline="alphabetic";ctx.fillStyle="#fff";
  for(let i=0;i<chosen.length;i++){
   const char=chosen[i],m=ctx.measureText(char),left=Math.ceil(m.actualBoundingBoxLeft);
   const w=Math.min(32,Math.max(1,2+Math.ceil(m.actualBoundingBoxRight)+left));
   const scale=Math.min(1,30/Math.max(1,m.actualBoundingBoxRight+left),27/Math.max(1,m.actualBoundingBoxAscent),7/Math.max(1,m.actualBoundingBoxDescent));
   ctx.clearRect(0,0,32,36);ctx.save();ctx.translate(1,28);ctx.scale(scale,scale);ctx.fillText(char,left,0);ctx.restore();
-  widths.push(Math.min(w,2+Math.ceil(scale*(m.actualBoundingBoxRight+left))));
-  const bytes=ctx.getImageData(0,0,32,36).data;
-  for(let j=0;j<1152;j++)out[i*1152+j]=bytes[4*j+3]
+  widths.push(q*Math.min(w,2+Math.ceil(scale*(m.actualBoundingBoxRight+left))));
+  const bytes=ctx.getImageData(0,0,32*q,36*q).data;
+  for(let j=0;j<cell;j++)out[i*cell+j]=bytes[4*j+3]
  }
- return {name:name.slice(0,48),targets,chars:chosen,widths,alpha:asB64(out)}
+ return {...(q===2?{hd:true}:{}),name:name.slice(0,48),targets,chars:chosen,widths,alpha:asB64(out)}
 }
 const liveMasks=new WeakMap();
 function typeProof(f,word,px,colour,cap=460){
@@ -1926,8 +1974,8 @@ function typeProof(f,word,px,colour,cap=460){
   masks=new Map();
   const raw=atob(f.alpha);
   for(let i=0;i<f.chars.length;i++){
-   const pic=artCanvas(32,36),ctx=pic.getContext("2d"),im=ctx.createImageData(32,36);
-   for(let j=0;j<1152;j++)im.data[j*4+3]=raw.charCodeAt(1152*i+j);
+   const q=f.hd?2:1,cell=1152*q*q,pic=artCanvas(32*q,36*q),ctx=pic.getContext("2d"),im=ctx.createImageData(pic.width,pic.height);
+   for(let j=0;j<cell;j++)im.data[j*4+3]=raw.charCodeAt(cell*i+j);
    ctx.putImageData(im,0,0);masks.set(f.chars[i],[pic,f.widths[i]])
   }
   liveMasks.set(f,masks)
@@ -1941,21 +1989,25 @@ function typeProof(f,word,px,colour,cap=460){
  for(const [ch,w] of runs){
   const glyph=masks.get(ch);
   if(glyph){
-   const drawn=Math.min(w,Math.ceil(glyph[1]*px/36));
-   ctx.drawImage(glyph[0],0,0,glyph[1],36,x+Math.floor((w-drawn)/2),0,drawn,px)
+   const drawn=Math.min(w,Math.ceil(glyph[1]*px/glyph[0].height));
+   ctx.drawImage(glyph[0],0,0,glyph[1],glyph[0].height,x+Math.floor((w-drawn)/2),0,drawn,px)
   }else ctx.fillText(ch,x,Math.round(px*28/36));
   x+=w
  }
  ctx.globalCompositeOperation="source-in";ctx.fillStyle=colour;ctx.fillRect(0,0,c.width,c.height);
  c.setAttribute("aria-label",word);c.className="liveGlyphs";return c
 }
-function liveProof(target,font){
+function liveProof(target,font,roles=font?.targets){
  if(!font)return;
  const groups=[
+  [16,".cardHeading"],[32,".feedPart,.dockCaption,.sectionTile span,.printFace,[data-setting] span"],
+  [4,"[data-view]>div>div:nth-child(2)>div:first-child,[data-id=filename] em"],
+  [8,"[data-id=settings] > div:first-child:not(.sectionTile)"],
+  [64,".toolNumber,.cardValue,.block[data-id=filament] > div:not(.cardHeading),[data-view]>div>div:nth-child(2)>div:not(:first-child)"],
   [1,'.toolDegrees,[data-id="temperature"] .liveHeat,[data-id="temperatures"] > span'],
   [2,'[data-id="progress"] strong,[data-id="progress"] > span:nth-of-type(2),[data-id="progress"] div > span']
  ];
- for(const [mask,selector] of groups)if(font.targets&mask)for(const el of target.querySelectorAll(selector)){
+ for(const [mask,selector] of groups)if(roles&mask)for(const el of target.querySelectorAll(selector)){
   if(el.childElementCount||!el.textContent)continue;
   const css=getComputedStyle(el),h=Math.min(64,Math.max(10,Math.round(parseFloat(css.fontSize)*1.19)));
   el.replaceChildren(typeProof(font,el.textContent,h,css.color,el.clientWidth||480))
@@ -1978,7 +2030,8 @@ function panelProof(el,scene,art,variant){
  if(["Labs","Plugins","Panels"].includes(scene)){
   const title=variant?.title??{Labs:"FluidU1 Labs",Plugins:"Plugins",Panels:"Printer settings"}[scene];
   const cap=rect(r.flip?58+r.x:18+r.x,9+r.y,330-r.x,32,title,null,0,"#fff",21);
-  if(art.font?.targets&8)cap.replaceChildren(typeProof(art.font,title,26,"#ffffff"));
+  const face=[art.font,...(art.faces||[])].find(f=>f?.targets&8);
+  if(face)cap.replaceChildren(typeProof(face,title,26,"#ffffff"));
   rect(r.flip?4+r.x:370,2,44,44,"×",pale,r.radius,"white",24,"center",on);
   const names=variant?.rows??{Labs:["Plugins","Printer options","Notifications","Audio","Bed mesh"],Plugins:["PrismFlow","BMCU-Klipper","Spoolman","RFID","Snapphonic"],Panels:["Appearance","Language","Display","Brightness","Sleep timer"]}[scene];
   names.forEach((s,i)=>{
@@ -1988,7 +2041,8 @@ function panelProof(el,scene,art,variant){
  }else if(scene==="Details"){
   const t=(r.flip?278:18)+r.x,y=78+r.y;
   const cap=rect(8,3,308,42,"Gear housing.3mf",null,0,"#fff",20);
-  if(art.font?.targets&4)cap.replaceChildren(typeProof(art.font,"Gear housing.3mf",25,"#fff"));
+  const fileFace=[art.font,...(art.faces||[])].find(f=>f?.targets&4);
+  if(fileFace)cap.replaceChildren(typeProof(fileFace,"Gear housing.3mf",25,"#fff"));
   rect(373,3,42,42,"×","#36434b",10,"white",22,"center");
   rect(8,46,275,23,"3 filaments",null,0,muted);
   rect(t,y,128,128,"3D",pale,r.radius,muted,26,"center",on);
@@ -2020,6 +2074,9 @@ function panelProof(el,scene,art,variant){
   rect(12,180,386,36,"Notifications appear here.",null,0,muted)
  }
 }
+function slotClear(home,[x,y,w,h]){
+ return x>=0&&y>=0&&x+w<=480&&y+h<=320&&!home.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y)
+}
 function artApply(target,design,scene,options={}){
  const art=design.art;if(!art)return ()=>{};
  const list=art.layers.filter(l=>l.scene===scene||l.scene==="All"&&["Home","Print","Motion","Files","Settings","Details"].includes(scene));
@@ -2035,7 +2092,87 @@ function artApply(target,design,scene,options={}){
    if(part.id!=="nav"+Object.keys(pages).indexOf(scene))el.style.color=Art.readable(part.ink,FluidThemes.mix(part.fill,design.bg,part.opacity))
   }
  }
- liveProof(target,art.font);
+ const opt=art.design||{};
+ if(scene==="Home"&&opt.shortcut){
+  const home=design.pages.Home,src=home.find(r=>r.id===["nozzle","temperature","filament"][opt.shortcut-3]);
+  const bed=roleMap.get("bed"),slot=opt.other??(src?[src.x,src.y+src.h+1,src.w,36]:null);
+  const clear=slot&&slotClear(home,slot),detached=clear||options.editSlot&&opt.other;
+  const [x,y,w,h]=slot||[0,0,0,36];
+  if(bed){
+   const b=node("div",detached?target:bed,opt.shortcut===2?"•••":["••• Other","••• Inne","••• Mehr"][$("lang").selectedIndex]);
+   Object.assign(b.style,{position:"absolute",left:detached?x+"px":opt.shortcut===1?"5px":"auto",right:!detached&&opt.shortcut!==1?"5px":"auto",top:detached?y+"px":"3px",width:detached?w+"px":opt.shortcut===2?"46px":"102px",height:(detached?h:36)+"px",lineHeight:(detached?h:36)+"px",borderRadius:"10px",textAlign:"center",fontSize:"16px",color:"white",background:detached&&src?src.fill:"#303d45",pointerEvents:"none"});
+   b.classList.add("otherShortcut");
+   if(options.editSlot&&opt.other)Object.assign(b.style,{outline:"2px dashed "+(clear?"#67efba":"#ff735c"),zIndex:8});
+   if(!detached)bed.style[opt.shortcut===1?"paddingLeft":"paddingRight"]=opt.shortcut===2?"50px":"108px"
+  }
+ }
+ const marker=roleMap.get("nav"+Object.keys(pages).indexOf(scene));
+ for(const [id,el] of roleMap){
+  const q=s=>el.querySelector(s),heading=q(".cardHeading"),status=id==="filament"?el.children[3]:null;
+  const shade=opt[id+"Heading"]||opt.heading;
+  if(heading&&shade)heading.style.color=[null,design.accent,"#b3c3ce","#ffffff"][shade];
+  if(q(".liveHeat"))q(".liveHeat").style.fontSize=opt.value===1?"22px":Math.min(opt.value===2?48:44,Math.round((parseInt(el.style.height)-53)*.8))+"px";
+  if(status&&opt.chip)Object.assign(status.style,{background:"#193b38",color:"#d4fff1",borderRadius:opt.chip===1?"12px":"0",textAlign:"center"});
+  if(heading){
+   const lane=(line,key)=>{
+    if(!line)return;
+    const inset=opt[id+"Inset"]||0,align=opt[id+key];
+    if(align)line.style.textAlign=["","left","center","right"][align];
+    if(inset){line.style.left=parseInt(line.style.left)+inset+"px";line.style.width=parseInt(line.style.width)-2*inset+"px"}
+   };
+   const value=q(".cardValue,.liveHeat"),size=opt[id+"Value"];
+   lane(heading,"Align");lane(value,"Align");lane(status||value?.nextElementSibling,"Footer");
+   if(opt[id+"Align"])heading.style.width=parseFloat(heading.style.width)*16/(design.pages.Home.find(r=>r.id===id)?.headingUnits||16)+"px";
+   if(value&&size){
+    const px=Math.min([0,16,22,44][size],parseInt(value.style.height)*.8,parseInt(value.style.width)/Math.max(1,(id==="temperature"?4:value.textContent.length)*.56));
+    value.style.fontSize=Math.max(14,px)+"px";
+   }
+  }
+  if(q(".toolMark")&&opt.marker){
+   const m=q(".toolMark"),w=opt.marker===1?38:7;
+   m.style.left=parseFloat(m.style.left)+(parseFloat(m.style.width)-w)/2+"px";m.style.width=w+"px"
+  }
+  if(q(".toolSpool")&&opt.spool)Object.assign(q(".toolSpool").style,opt.spool===1?{scale:".8"}:{outline:"1px solid "+design.accent});
+  if(id==="temperatures"&&opt.heatGrid&&el.querySelector("span")){
+   Object.assign(el.style,{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:"3px",padding:0});
+   for(const [i,tile] of [...el.querySelectorAll("span")].entries())Object.assign(tile.style,{order:opt.heatOrder?.indexOf(i)??i,background:"#29343c",borderRadius:corners(opt.heatCorners,10),padding:"12px 4px",fontSize:"13px",whiteSpace:"nowrap",overflow:"hidden"})
+  }
+  if(id==="files"&&opt.files===3&&q('[data-view="list"]')){
+   q("[data-view]").style.gridAutoRows="80px";
+   for(const row of el.querySelectorAll("[data-view]>div"))Object.assign(row.style,{borderRadius:corners(opt.fileCorners,16),background:"#252f36",border:"1px solid #41515d",marginBottom:"6px"})
+  }
+  if(id==="files"&&opt.files===2&&q("[data-view]"))q("[data-view]").style.gridAutoRows=fileGrid?"128px":"88px";
+  if(id==="files"&&opt.files===1)for(const icon of el.querySelectorAll("[data-view]>div>div:first-child"))icon.style.scale=".72";
+  if(id==="settings"&&opt.settings&&opt.settings!==3)for(const r of el.querySelectorAll("[data-setting]"))r.style.height=r.style.lineHeight=opt.settings===1?"44px":"62px";
+  if(id.startsWith("nav")&&opt.labels&&parseInt(el.style.height)>=58){
+   const i=+id.slice(-1),lang=$("lang").selectedIndex;
+   const label=node("span",el,[["Home","Print","Move","Files","Settings"],["Główna","Drukuj","Ruch","Pliki","Ustawienia"],["Start","Druck","Bewegen","Dateien","Einstellungen"]][lang][i],"dockCaption");
+   Object.assign(label.style,{position:"absolute",left:"50%",bottom:"5px",fontSize:[13,11,15][opt.dockSize||0]+"px",whiteSpace:"nowrap",width:"max-content",maxWidth:"none"});
+   const space=Math.max(1,parseInt(el.style.width)-(opt.slide?8:4));
+   const width=label.scrollWidth||label.textContent.length*8;
+   label.style.transform="translateX(-50%) scaleX("+Math.min(1,space/width)+")";
+   el.style.paddingBottom="22px"
+  }
+  if(opt.bounce)el.addEventListener("pointerdown",()=>{
+   if(!["Ready","Completed"].includes($("scenario").value)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   for(const child of el.children)if(!child.matches(".handle,.artFace,.pill"))child.animate([{translate:"0 3px"},{translate:"0 -1px"},{translate:"0 0"}],155)
+  })
+ }
+ if(marker&&opt.slide){
+  const pill=node("div",target,null,"pill"),r=marker.style;
+  const x=parseFloat(r.left)+2,y=parseFloat(r.top)+2,w=parseFloat(r.width)-4,h=parseFloat(r.height)-4;
+  Object.assign(pill.style,{position:"absolute",left:x+"px",top:y+"px",width:w+"px",height:h+"px",borderRadius:opt.labels&&h>=54?"14px":"999px",background:design.accent+"1c",border:"2px solid "+design.accent,pointerEvents:"none",zIndex:3,boxSizing:"border-box"});
+  const cx=x+w/2,cy=y+h/2;
+  if(target.dataset.markerX&&["Ready","Completed"].includes($("scenario").value)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+   const dx=Number(target.dataset.markerX)-cx,dy=Number(target.dataset.markerY)-cy;
+   if(dx||dy)pill.animate([{translate:dx+"px "+dy+"px"},{translate:"0 0"}],{duration:230,easing:"ease-out"})
+  }
+  target.dataset.markerX=cx;target.dataset.markerY=cy
+ }
+ const fonts=[art.font,...(art.faces||[])].filter(Boolean);
+ const fallback=fonts.find(f=>f.targets&64);
+ for(const f of fonts)liveProof(target,f);
+ if(fallback)liveProof(target,fallback,127);
  const jobs=[],plane=node("div",target,null,"artBackdrop");target.prepend(plane);
  const paint=(l,parent)=>{
   const canvas=artImage(l);
@@ -2054,6 +2191,10 @@ function artApply(target,design,scene,options={}){
    if(l.state==="normal"){
     for(const n of [...parent.childNodes])if(n.nodeType===3)n.textContent="";
     parent.classList.add("artHasIcon")
+   }
+   if(parent.querySelector(".dockCaption")){
+    const scale=Math.min(1,(parseInt(parent.style.height)-28)/l.h,(parseInt(parent.style.width)-4)/l.w);
+    canvas.style.width=l.w*scale+"px";canvas.style.height=l.h*scale+"px"
    }
    parent.append(canvas)
   }
@@ -2076,9 +2217,9 @@ function artApply(target,design,scene,options={}){
    }
    const t=options.scrub&&l.driver!=="still"?sample:artTime(l,ms,sample,$("scenario").value);
    const [dx,dy,alpha]=Art.pose(l,t);
-   canvas.style.opacity=Math.min(alpha/100*(forced==="disabled"?.51:1),Art.scenes.indexOf(scene)>=9?64/255:1);
+   canvas.style.opacity=Math.min(alpha/100*(forced==="disabled"?.51:1),scene==="Saver"?180/255:Art.scenes.indexOf(scene)>=9?64/255:1);
    if(l.kind==="decor"){canvas.style.left=l.x+dx+"px";canvas.style.top=l.y+dy+"px"}
-   else{canvas.style.left="50%";canvas.style.top="50%";canvas.style.transform="translate(-50%,-50%)"}
+   else{canvas.style.left="50%";canvas.style.top=l.kind==="icon"&&parent.querySelector(".dockCaption")?"calc(50% - 12px)":"50%";canvas.style.transform="translate(-50%,-50%)"}
    const frame=Math.min(l.frames-1,Math.floor(t*l.frames/1000));
    if(frame!==job.frame){
     canvas.getContext("2d").putImageData(new ImageData(Art.raster(l,frame),l.w,l.h),0,0);
@@ -2098,7 +2239,15 @@ function visuals(){
  const selectedVariant=()=>studioProfile.previews.find(row=>row.panel===scene&&row.id===variantId);
  let a=draft.art,scene=page,idx=a.layers.findLastIndex(l=>l.scene===scene),pose=0,mode="Design",stateView="normal",
      play=false,sample=0,start=0,last=0,raf=0,refresh=null,revision=0,move=null,font=null,fontName="",text="FluidU1",size=26,letter="#ffe1a6";
- let charset="Polish",extras="",targets=a.font?.targets??15,panelMove=null;
+ let slot=0,resolution=1;
+ const typefaces=()=>a.font?[a.font,...(a.faces||[])]:[];
+ function saveFace(face){
+  const list=typefaces();list.splice(slot,1,...(face?[face]:[]));
+  if(list.length)a.font=list[0];else delete a.font;
+  if(list.length>1)a.faces=list.slice(1);else delete a.faces;
+  if(!face)slot=0
+ }
+ let cardId="temperature",charset="Polish",extras="",targets=a.font?.targets??15,panelMove=null,slotMove=null;
  const dlg=node("dialog",document.body,null,"artDesk");dlg.id="artDesk";dlg.setAttribute("aria-label","Artwork and motion");
  function button(parent,label,handler,cls){
   const n=node("button",parent,label,cls);n.onclick=handler;return n
@@ -2178,14 +2327,14 @@ function visuals(){
   frame.replaceChildren();
   let view;
   if(Object.hasOwn(draft.pages,scene)){
-   const clean={...draft,art:{...a,layers:[]}};
+   const clean={...draft,art:{version:1,layers:[],fps:a.fps,transition:"none",ms:a.ms,design:{settings:a.design?.settings||0,...Object.fromEntries(Object.entries(a.design||{}).filter(([k])=>k.startsWith("tile")))}}};
    view=proofView(clean,scene,frame);
    view.querySelector(".artBackdrop")?.remove()
   }else{
    view=node("div",frame,null,"proof artExtra artActive");view.style.background=draft.bg;
    if(mode==="Panels")panelProof(view,scene,a,selectedVariant());
   }
-  const opts={scrub:true,state:stateView,sample};
+  const opts={scrub:true,state:stateView,sample,editSlot:mode==="UI"};
   refresh=artApply(view,showArt,scene,opts);
   refresh(0,sample,stateView);
   const l=layer();
@@ -2249,7 +2398,7 @@ function visuals(){
   button(buttons,"+ Media",()=>chooseImage(null));
   button(buttons,"+ Text",()=>{mode="Type";show()});
   button(buttons,"+ Wallpaper",()=>chooseImage("wall"));
-  node("h3",left,"Layer stack  ·  "+a.layers.length+" / 48");
+  node("h3",left,"Layer stack  ·  "+a.layers.length+" / 96");
   const stack=node("div",left,null,"artStack");
   for(let i=a.layers.length-1;i>=0;i--){
    const l=a.layers[i];
@@ -2332,7 +2481,7 @@ function visuals(){
      const frames=Array.from({length:l.frames},(_,j)=>artImage(l,j));l.rgba=artPack(frames,w,h)
     }
     l[key]=v
-   }),1,l.kind==="icon"?36:limit)
+   }),1,l.kind==="icon"?48:limit)
   }
   if(l.shape==="pixels"){
    button(right,"Replace graphic…",()=>chooseImage(l));
@@ -2413,7 +2562,7 @@ function visuals(){
   })
  }
  function viewPanel(){
-  const extra=Art.scenes.slice(6);
+  const extra=Art.scenes.slice(6,13);
   node("h3",right,"Panel layouts");
   const tabs=node("div",right,null,"artTwo");
   for(const name of extra){
@@ -2459,10 +2608,18 @@ function visuals(){
  }
  function livePanel(){
   node("h3",right,"Live type");
+  const list=typefaces(),current=list[slot];
+  const options=list.map((f,i)=>[i,(i+1)+" · "+f.name]);
+  if(options.length<4)options.push([options.length,"Add typeface"]);
+  field(right,"Typeface",options,slot,v=>{
+   slot=+v;targets=list[slot]?.targets??([1,2,4,8,16,32,64].find(t=>!list.some(f=>f.targets&t))||1);
+   resolution=list[slot]?.hd?2:1;show()
+  });
+  field(right,"Imported glyphs",[[1,"32 × 36"],[2,"64 × 72"]],resolution,v=>resolution=+v);
   node("p",right,"Use a local font for changing text. Missing letters fall back to the printer font.");
   const styles=node("div",right,null,"artTwo");
-  button(styles,"Seven segment",()=>change(()=>{a.font=instrumentDigits(false,targets)}));
-  button(styles,"Dot matrix",()=>change(()=>{a.font=instrumentDigits(true,targets)}));
+  button(styles,"Seven segment",()=>change(()=>{saveFace(instrumentDigits(false,targets))}));
+  button(styles,"Dot matrix",()=>change(()=>{saveFace(instrumentDigits(true,targets))}));
   button(right,"Load font…",()=>filePicker(".ttf,.otf,.woff,.woff2",false,async files=>{
    const f=files[0];if(f.size>8388608)throw Error("Choose a font under 8 MiB");
    const data=await f.arrayBuffer();
@@ -2471,27 +2628,107 @@ function visuals(){
   }));
   if(fontName)node("p",right,fontName);
   const sets={Digits:"",Latin:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",Polish:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż",Cyrillic:"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"};
+  Object.assign(sets,{
+   "Western Europe":sets.Latin+"ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿŒœ",
+   "Central Europe":sets.Polish+"ÁÄČĎÉĚÍĹĽŇÓÔÖŐŔŘŠŤÚŮÜŰÝŽáäčďéěíĺľňóôöőŕřšťúůüűýž",
+   Greek:"ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωάέήίόύώϊϋΆΈΉΊΌΎΏ",
+   Hebrew:"אבגדהוזחטיךכלםמןנסעףפץצקרשת",
+   "CJK sample":"打印设置文件温度喷嘴耗材模型开始暂停恢复取消加热完成主页工具校准印刷設定ホームファイルノズルベッド移動출력설정파일온도"
+  });
   field(right,"Alphabet",Object.keys(sets),charset,v=>{charset=v});
   field(right,"Extra letters","text",extras,v=>{extras=v});
+  right.lastElementChild.querySelector("input").maxLength=192;
   const checks=node("div",right,null,"liveChecks");
-  for(const [i,title] of ["Temperatures","Print time and progress","File names","Panel titles"].entries()){
+  for(const [i,title] of ["Temperatures","Print time and progress","File names","Panel titles","Card headings","Button labels","Other text"].entries()){
    const lab=node("label",checks),cb=node("input",lab);cb.type="checkbox";cb.checked=!!(targets&(1<<i));
    lab.append(document.createTextNode(title));cb.onchange=()=>{
     targets^=1<<i;
-    if(a.font&&targets)change(()=>{a.font.targets=targets});
+    if(current&&targets)change(()=>{current.targets=targets});
     else if(!targets){cb.checked=true;targets=1<<i;notice("Choose one group or remove the live typeface.")}
    }
   }
-  button(right,a.font?"Replace live type":"Apply live type",()=>{
+  button(right,current?"Replace live type":"Apply live type",()=>{
    if(!font)return notice("Choose a local font first.");
-   change(()=>{a.font=liveAtlas(font.family,fontName,targets,sets[charset]+extras.replaceAll(" ",""))})
+   change(()=>{saveFace(liveAtlas(font.family,fontName,targets,sets[charset]+extras.replaceAll(" ",""),resolution))})
   },"primary").disabled=!font;
-  if(a.font){
-   node("p",right,a.font.name+"   ·   "+a.font.chars.length+" glyphs");
+  if(current){
+   node("p",right,current.name+"   ·   "+current.chars.length+" glyphs");
    const face=node("div",right,null,"liveDemo");
-   face.append(typeProof(a.font,"216°  62%",32,"#9aeadd",212),typeProof(a.font,"Gear 04 · 12:45",19,"#e1e9ee",212));
-   button(right,"Remove live type",()=>change(()=>{delete a.font}))
+   face.append(typeProof(current,"216°  62%",32,"#9aeadd",212),typeProof(current,"Gear 04 · 12:45",19,"#e1e9ee",212));
+   button(right,"Remove live type",()=>change(()=>saveFace(null)))
   }
+ }
+ function interfacePanel(){
+  const toggle=["Off","On"];
+  for(const [key,label,options] of [
+   ["heading","Headings",["Default","Accent","Muted"]],["value","Values",["Default","Compact","Large"]],
+   ["chip","Status",["Default","Pill","Square"]],["marker","Tool marker",["Default","Bar","Dot"]],
+   ["spool","Spool",["Default","Small","Framed"]],["labels","Localized dock",toggle],["bounce","Press bounce",toggle],
+   ["slide","Sliding marker",toggle],["shortcut","Other shortcut",["Right","Left","Icon","Below nozzle","Below temperature","Below filament","Free position"]],
+   ["files","File rows",["Default","Small thumbnails","Roomy","Cards"]],["settings","Settings rows",["Default","Compact","Roomy","Category tiles"]],["heatGrid","Temperature grid",toggle],
+   ["saver","Home wallpaper on idle",toggle]
+  ])field(right,label,options.map((v,i)=>[i,v]),a.design?.[key]||0,v=>change(()=>{
+   a.design??={};if(+v)a.design[key]=+v;else delete a.design[key];
+   if(key==="shortcut"){
+    scene="Home";
+    if(+v===6){
+     const rows=draft.pages.Home;
+     const slots=["temperature","nozzle","filament"].map(id=>rows.find(r=>r.id===id)).map(r=>[r.x,r.y+r.h+1,Math.min(220,r.w),36]);
+     a.design.other=slots.find(rect=>slotClear(rows,rect))||[196,174,132,36]
+    }else delete a.design.other
+   }
+   if(key==="files")scene="Files";
+   if(key==="settings")scene="Settings";
+   if(key==="heatGrid")scene="Print";
+   if(!Object.keys(a.design).length)delete a.design
+  }));
+  if(a.design?.other){
+   const rect=a.design.other;
+   const free=slotClear(draft.pages.Home,rect);
+   node("p",right,free?"Drag Other on the Home preview or set its bounds.":"Move Other into a free area. While it overlaps a control, the printer keeps it beside the bed temperature.",free?"":"bad");
+   for(const [i,title] of ["X","Y","Width","Height"].entries()){
+    field(right,"Other "+title,"number",rect[i],v=>change(()=>{
+     rect[i]=v;rect[0]=Math.min(rect[0],480-rect[2]);rect[1]=Math.min(rect[1],320-rect[3]);scene="Home"
+    }),[0,0,84,36][i],[480-rect[2],320-rect[3],220,80][i])
+   }
+  }
+  const options=(key,label,values,view)=>{
+   field(right,label,values.map((v,i)=>[i,v]),a.design?.[key]||0,v=>change(()=>{
+    a.design??={};if(+v)a.design[key]=+v;else delete a.design[key];
+    if(!Object.keys(a.design).length)delete a.design;
+    if(view)scene=view
+   }))
+  };
+  node("h3",right,"Inside a card");
+  field(right,"Edit card",["nozzle","temperature","filament"],cardId,v=>{cardId=v;scene="Home";show()});
+  options(cardId+"Heading","Title colour",["Inherit","Accent","Muted","White"],"Home");
+  const align=["Inherit","Left","Centre","Right"];
+  options(cardId+"Align","Title and value",align,"Home");
+  options(cardId+"Footer","Footer alignment",align,"Home");
+  options(cardId+"Value","Value size",["Inherit","Small","Medium","Fit large"],"Home");
+  options(cardId+"Inset","Side inset",Array.from({length:9},(_,i)=>i+" px"),"Home");
+  node("h3",right,"Finish");
+  options("dockSize","Dock type",["Standard","Small","Large"]);
+  const radii=["Default","Square","10 px","20 px"];
+  if(a.design?.files===3)options("fileCorners","File corners",radii,"Files");
+  const arrange=(key,names,view)=>{
+   const list=a.design[key]??[0,1,2,3,4,5];
+   node("h3",right,view+" · tile order");
+   for(const [i,item] of list.entries())field(right,"Position "+(i+1)+" · "+view,names.map((v,n)=>[n,v]),item,v=>change(()=>{
+    const next=list.slice(),j=next.indexOf(+v);
+    [next[i],next[j]]=[next[j],next[i]];a.design[key]=next;scene=view
+   }))
+  };
+  if(a.design?.settings===3){
+   options("tileStyle","Category colours",["Colour","Dark · colour icons","Dark · accent icons"],"Settings");
+   options("tileCorners","Category corners",radii,"Settings");
+   arrange("tileOrder",["Personalization","Network","Printer","Information","System","FluidU1 Labs"],"Settings")
+  }
+  if(a.design?.heatGrid){
+   options("heatCorners","Temperature corners",radii,"Print");
+   arrange("heatOrder",["T0","T1","T2","T3","Bed","Chamber"],"Print")
+  }
+  node("p",right,"Select Saver in View for custom clock artwork. Otherwise enable the first full-screen still Home background. Touch and sleep follow printer settings.")
  }
  function typePanel(){
   livePanel();node("h3",right,"Custom lettering");
@@ -2518,11 +2755,11 @@ function visuals(){
  function show(){
   revision++;cancelAnimationFrame(raf);play=false;frame.classList.remove("running");
   screens.value=scene;previewState.value=stateView;back.disabled=!stackUndo.length;forward.disabled=!stackRedo.length;
-  targets=a.font?.targets??targets;
+  slot=Math.min(slot,typefaces().length,3);targets=typefaces()[slot]?.targets??targets;
   tell();layers();right.replaceChildren();
   const tabs=node("div",right,null,"artTabs");
-  for(const s of ["Design","Motion","Type","Panels"])button(tabs,s,()=>{mode=s;if(s==="Panels"&&!Art.viewLimits[scene]){scene="Labs";idx=-1}show()},mode===s?"on":"");
-  ({Design:design,Motion:motion,Type:typePanel,Panels:viewPanel})[mode](layer());
+  for(const s of ["Design","Motion","Type","Panels","UI"])button(tabs,s,()=>{mode=s;if(s==="Panels"&&!Art.viewLimits[scene]){scene="Labs";idx=-1}show()},mode===s?"on":"");
+  ({Design:design,Motion:motion,Type:typePanel,Panels:viewPanel,UI:interfacePanel})[mode](layer());
   drawTime();cost();preview();
   const l=layer();
   if(mode==="Panels")tell("Layout sample   ·   Drag the preview to tune placement. Use Design to edit the artwork beneath it.");
@@ -2531,6 +2768,14 @@ function visuals(){
   else if(l?.kind==="decor")tell("Decorations sit behind controls. Reduce Surface % in Design to show more of the backdrop.")
  }
  frame.onpointerdown=e=>{
+  if(e.button===0&&!play&&mode==="UI"&&scene==="Home"&&a.design?.other){
+   const box=frame.querySelector(".otherShortcut")?.getBoundingClientRect();
+   if(box&&e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom){
+    slotMove={id:e.pointerId,x:e.clientX,y:e.clientY,start:a.design.other.slice(),sx:a.design.other[2]/box.width,sy:a.design.other[3]/box.height,old:snapshot()};
+    frame.setPointerCapture(e.pointerId);e.preventDefault()
+   }
+   return
+  }
   if(e.button===0&&!play&&mode==="Panels"&&Art.viewLimits[scene]){
    panelMove={pointer:e.pointerId,x:e.clientX,y:e.clientY,start:a.views?.[scene]??Art.viewStyle(scene),old:snapshot()};
    frame.setPointerCapture(e.pointerId);e.preventDefault();return
@@ -2543,6 +2788,11 @@ function visuals(){
   frame.setPointerCapture(e.pointerId);e.preventDefault()
  };
  frame.onpointermove=e=>{
+  if(slotMove?.id===e.pointerId){
+   const {x,y,start:[left,top,w,h],sx,sy}=slotMove;
+   a.design.other=[clamp(Math.round(left+(e.clientX-x)*sx),0,480-w),clamp(Math.round(top+(e.clientY-y)*sy),0,320-h),w,h];
+   preview();return
+  }
   if(panelMove?.pointer===e.pointerId){
    const {x,y,start}=panelMove,[x0,x1,y0,y1]=Art.viewLimits[scene];
    a.views??={};a.views[scene]={...start,x:Math.round(Math.min(x1,Math.max(x0,start.x+e.clientX-x))),y:Math.round(Math.min(y1,Math.max(y0,start.y+e.clientY-y)))};
@@ -2556,8 +2806,8 @@ function visuals(){
   }
   preview()
  };
- frame.onpointerup=e=>{if(panelMove?.pointer===e.pointerId){const before=panelMove.old;panelMove=null;change(()=>{},before);return}if(move?.id===e.pointerId){const before=move.before;move=null;change(()=>{},before)}};
- frame.onpointercancel=()=>{if(panelMove){revert(panelMove.old);panelMove=null;show()}if(move){revert(move.before);move=null;show()}};
+ frame.onpointerup=e=>{if(slotMove?.id===e.pointerId){const before=slotMove.old;slotMove=null;change(()=>{},before);return}if(panelMove?.pointer===e.pointerId){const before=panelMove.old;panelMove=null;change(()=>{},before);return}if(move?.id===e.pointerId){const before=move.before;move=null;change(()=>{},before)}};
+ frame.onpointercancel=()=>{if(slotMove){revert(slotMove.old);slotMove=null;show()}if(panelMove){revert(panelMove.old);panelMove=null;show()}if(move){revert(move.before);move=null;show()}};
  dlg.onclose=()=>{cancelAnimationFrame(raf);if(font)document.fonts.delete(font);dlg.remove()};
  dlg.showModal();show()
 }

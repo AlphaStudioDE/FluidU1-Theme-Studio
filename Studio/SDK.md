@@ -1,5 +1,7 @@
 # FluidU1 Theme Studio · Creator SDK
 
+**r70 compatibility.** The original FluidU1 1.0.19 release supports renderer 26. For that release, keep the minimum shown in the SDK panel at 26 or below. Renderer 27 features require a newer printer build. Keep your original JSON before editing. The Plugins order retains the old Bespok3D slot for older builds. New builds skip it.
+
 Design visually by opening **index.html**. No account, printer or developer tools are needed. To generate projects from your own design tools, use **sdk.js**. It works offline and has no package dependencies.
 
 ## Updating the SDK
@@ -183,11 +185,11 @@ Open the file in Studio to adjust it. Run `node sdk.js check Sundial.review.json
 ### Data rules
 
 - Use the exact fields returned by the helpers. A decoration uses an empty role and normal state. Its position is its upper left corner. **All** applies to the five main pages and Details. Finishes and icons require a main screen and a matching role, with x and y both zero. They are centred and clipped to the control. Keep the print actions under device control.
-- Create one finish or icon per control and state. Icon roles range from nav0 to nav4, with up to 36 × 36 pixels. Supply a normal icon before adding alternatives. Finishes use kind `skin`. Square corners use shape `round` with radius `r` set to zero.
+- Create one finish or icon per control and state. Icon roles range from nav0 to nav4, with up to 48 × 48 pixels. Supply a normal icon before adding alternatives. Finishes use kind `skin`. Square corners use shape `round` with radius `r` set to zero.
 - For shape `pixels`, set `rgba` to standard base64 of straight RGBA bytes in row order, starting at top left. Append frames before encoding. Other shapes require one frame and an empty rgba string. The six-digit hex fields a and b define the body and edge colours.
 - Use one to five keys in ascending order. Each holds time in thousandths, integer X and Y offsets and opacity from 0 to 100. Start at time 0. Keep all poses inside the canvas. Only decorations can have nonzero offsets. The final pose is held. A still layer needs one key and one frame.
 - Loop duration is 100 to 30,000 ms. Bed temperature maps 0–120 °C, active nozzle maps 0–320 °C and progress maps 0–100% to the timeline. Printing, paused, bed heating, idle and complete use the endpoints. These simulated or live values only drive visuals.
-- Transition duration is 80–500 ms. The frame rate is 1–15 with an 8 fps ceiling on decorative motion while printing. Use up to 24 frames per layer, 48 layers total and 2 MiB of compiled theme data. Keep each scene within 360,000 pixels and four moving layers totalling 65,536 pixels. Check the budget before adding more frames.
+- Transition duration is 80–500 ms. The frame rate is 1–15 with an 8 fps ceiling on decorative motion while printing. Use up to 24 frames per layer, 96 layers total and 2 MiB of compiled theme data. Keep each scene within 360,000 pixels and four moving layers totalling 65,536 pixels. Check the budget before adding more frames.
 - Native controls, interaction logic, status labels and recovery stay in the printer. For supported secondary views, use the panel settings below. Some system dialogs inherit surface styling only. The printer can dim or omit decorations on these views. Import custom lettering with Studio to keep the project independent of font files.
 
 ## Before submitting
@@ -283,7 +285,7 @@ The Settings panel accepts an optional pluginOrder permutation of 0 through 6. T
 
 ## Live type and secondary panels
 
-These optional settings require renderer 26. Omit unused settings to preserve compatibility with older renderers. The total artwork budget still applies.
+Basic secondary panels and one standard face use renderer 26. The extensions in the renderer 27 section require a matching or newer printer build. Omit unused settings to preserve compatibility with older renderers. The total artwork budget still applies.
 
 Use `FluidThemes.art.viewStyle("Details")` for a fresh set of defaults. Store complete entries in `project.art.views` under the exact scene name. The array `FluidThemes.art.viewLimits[scene]` lists minimum X, maximum X, minimum Y, maximum Y and whether flipping is supported. Changes apply to supported groups of elements. Labels and their tap areas move together.
 
@@ -302,9 +304,58 @@ For `project.art.font`, use the Studio Type panel to generate the following fiel
 | Field | Format |
 | --- | --- |
 | name | Non-empty display name, up to 48 UTF-16 units |
-| targets | Sum the desired groups. Temperatures 1, print time and progress 2, file names 4, panel titles 8. Use 1 to 15. |
-| chars | Up to 192 unique characters sorted by code point, including all ten digits. Allowed ranges are U+0021–007E, U+00B0, U+00C0–024F and U+0370–052F. |
+| targets | Sum the desired groups. Temperatures 1, print time and progress 2, file names 4, panel titles 8, card headings 16, buttons 32 and remaining page text 64. Use 1 to 127. |
+| chars | Up to 192 unique characters sorted by code point, including all ten digits. The original ranges are U+0021–007E, U+00B0, U+00C0–024F and U+0370–052F. See additional ranges below. |
 | widths | One integer from 1 to 32 per glyph, in the same order as chars |
 | alpha | Base64 of consecutive 32 × 36 single-channel 8-bit alpha masks in row order. Each glyph must contain a visible pixel. |
 
 The printer keeps its native text metrics and supplies missing characters. A font applies to selected live labels. Confirm that you can redistribute the glyphs. Review the exported font name along with your graphics. Exported projects contain no original font files.
+
+### Local USB preview
+
+`FluidThemes.usbPreview(project)` validates a project and returns a Uint8Array for the temporary, on-device USB preview. Write it as `FluidU1.preview` without text conversion. The printer must support the USB trial. It cannot be installed or confirmed as a gallery package. Submit the JSON project for normal review.
+
+## Renderer 27
+
+Use `art.design` for optional choices. The two order lists and free shortcut rectangle use arrays. Other fields take integers. Omitting a key restores the default of 0. Check the result with `FluidThemes.validate(project)` and `FluidThemes.compatibility(project)`.
+
+| Field | Choices after default |
+| --- | --- |
+| heading | 1 accent, 2 muted |
+| value | 1 compact, 2 large when the temperature fits |
+| chip | 1 pill, 2 square |
+| marker | 1 bar, 2 dot |
+| spool | 1 smaller, 2 outline |
+| labels, bounce, slide | 1 enable each behavior separately |
+| shortcut | 1 left, 2 icon, 3 below nozzle, 4 below temperature, 5 below filament, 6 free position |
+| files | 1 small thumbnails, 2 roomy rows, 3 separate file cards |
+| settings | 1 compact, 2 roomy, 3 category tiles |
+| heatGrid | 1 arrange the six print temperatures in three columns |
+| saver | 1 reuse a still full-screen Home background behind a clock |
+| tileStyle | 1 dark with colour icons, 2 dark with accent icons |
+| dockSize | 1 smaller, 2 larger localized captions |
+| tileCorners, heatCorners, fileCorners | 1 square, 2 radius 10, 3 radius 20 |
+
+**Position and interaction.** Use 98 px or taller for Home nozzle, temperature and filament cards. A detached shortcut needs a clear strip 37 px high below the card. Only the built-in Other action is available. Print regions remain editable. Files and Settings retain their viewport bounds and native scrolling. Use the existing order controls for Settings.
+
+For shortcut 6 set `other` to [x, y, width, height]. The rectangle must fit the 480 × 320 screen. Width is 84–220 and height is 36–80. Remove this array for other placements. If another control overlaps or a job card is active the shortcut stays in the bed row.
+
+**Independent cards.** Prefix Heading, Align, Value, Inset and Footer with nozzle, temperature or filament. Heading accepts 1 accent, 2 muted or 3 white. Align affects the title and value. Footer sets the bottom row independently. Choose 1 left, 2 centre or 3 right. Value accepts 1 small, 2 medium or 3 large within the space available. Inset adds 0–8 pixels at each side of the text. Tool actions and their touch targets stay in place.
+
+**Order.** tileOrder and heatOrder are six-element permutations of the integers 0–5, read left to right across each row. Category IDs correspond to Personalization, Network, Printer, Information, System and FluidU1 Labs. Temperature IDs correspond to T0, T1, T2, T3, Bed and Chamber. Change an item in the Studio position list to swap it with the previous occupant.
+
+```js
+project.art ??= FluidThemes.art.create()
+project.art.design = {
+  temperatureHeading: 1, temperatureAlign: 2, temperatureValue: 3,
+  filamentFooter: 2, chip: 1, labels: 1, slide: 1, bounce: 1,
+  settings: 3, tileOrder: [5, 4, 0, 3, 1, 2], tileStyle: 1,
+  heatGrid: 1, heatOrder: [4, 5, 0, 1, 2, 3], files: 3
+}
+```
+
+**Typography.** Keep the first face in `art.font` and add one to three more in `art.faces`. Each target bit can belong to only one face. Set `hd: true` for 64 × 72 cells with widths from 1 to 64. Omit hd for standard cells. Unsupported characters use native glyphs. Native text metrics still govern line breaks. The 64 group covers remaining labels and provides a fallback for unassigned groups. Newly created button labels and dialogs within the main screen are included. External system screens, unsupported glyphs and text drawn directly as graphics keep native rendering.
+
+Additional supported code point ranges include U+05D0–05EA, U+0621–063A, U+0641–064A, U+0660–0669, U+0E01–0E2E, U+0E50–0E59, U+1E00–1EFF, U+3041–3096, U+30A1–30FA, U+4E00–9FFF and U+AC00–D7A3. Use a short subset for larger scripts. Native shaping and glyph availability vary by locale. The per-face limit remains 192 glyphs including digits. Across all faces the compiled theme must stay within 2 MiB.
+
+Create still decor layers with scene `Saver` to replace the Home background option behind digital, analog and flip clocks. The clock stays functional and independent of artwork. All rendering limits above apply.

@@ -1,5 +1,7 @@
 # FluidU1 Theme Studio
 
+**r70 compatibility.** The original FluidU1 1.0.19 release supports renderer 26. For that release, keep the minimum shown in the SDK panel at 26 or below. Renderer 27 features require a newer printer build. Keep your original JSON before editing. The Plugins order retains the old Bespok3D slot for older builds. New builds skip it.
+
 Open **index.html** in a current desktop browser. This folder runs offline. Keep the HTML, CSS and both JavaScript files together. Try the included Graphite and Marine projects with Open.
 
 See [Creator SDK](SDK.md) for the optional command line tools. No programming is required to use Studio.
@@ -59,14 +61,14 @@ Finishes and icons follow the control. Only decorative layers can move independe
 
 Watch the meters below the preview. Theme size is an estimate of the compiled visual data. Motion counts moving pixels on the busiest screen. Overdraw counts all the layer areas on a screen, including alternate button states. Remove unused variants or shrink images to regain space. A full-screen 480 × 320 image costs 600 KiB for one frame. A 32 × 32 icon costs 4 KiB per frame.
 
-- Keep up to 48 layers. Each screen can use four moving layers totalling up to 65,536 pixels. The combined area per screen is limited to 360,000 pixels.
+- Keep up to 96 layers. Each screen can use four moving layers totalling up to 65,536 pixels. The combined area per screen is limited to 360,000 pixels.
 - Include at most 24 frames per animation. Select up to 12 MiB of media per import. Use simple SVG paths without scripts, linked images or external resources.
 - Set one to 15 animation frames per second. During printing, decorative motion is capped at eight. Preparation, alarms and the screensaver can suspend motion. Live readings remain under the control of FluidU1.
 - Edit the five main layouts directly. In **Artwork & motion → Panels**, select Details, FluidU1 Labs, Plugins, Dialogs, Keyboard, Assistant or Panels. Each view offers its own adjustments. Try switching the thumbnail and materials in Details, moving Close to the left in Labs, or changing the keyboard spacing. Check the preview after each adjustment. Alerts, recovery screens and system actions keep their protective layout. Some dialogs only inherit colours and corners.
 - In **Artwork & motion → Type**, try **Seven segment** or **Dot matrix**. For a local TTF, OTF, WOFF or WOFF2 file, choose **Load font…**, select an alphabet, enter any extra letters and choose **Apply live type**. Use the four checkboxes to control which changing values and titles use that font. Missing letters fall back to the printer font. Static lettering remains a separate layer.
 - Preview a light and a dark scenario and check the active tool and every status colour. Flat fills get automatic contrast adjustment. Photographs and animated backgrounds need visual review.
 
-Choose **Export for review** to share a single project. Review the content first. The image pixels, visible lettering, layer names and project title will be public if you publish your design. Submit only artwork you can share. A project with artwork needs theme renderer 25 or later. Live type and secondary layouts need renderer 26. The project includes the display name of your typeface and rasterised glyphs. Check that you can distribute those glyphs before sharing. The original font file stays on your computer. Older layouts retain their own compatibility requirements.
+Choose **Export for review** to share a single project. Review the content first. The image pixels, visible lettering, layer names and project title will be public if you publish your design. Submit only artwork you can share. A project with artwork needs theme renderer 25 or later. Basic live type and secondary layouts need renderer 26. Compact cards, multiple typefaces, larger icons and advanced layout controls need renderer 27. The project includes the display name of your typeface and rasterised glyphs. Check that you can distribute those glyphs before sharing. The original font file stays on your computer. Older layouts retain their own compatibility requirements.
 
 ## Create a layout
 
@@ -102,9 +104,9 @@ The canvas is 480 × 320 logical pixels. X and Y start at the upper left. All 15
 
 | Component | Minimum width × height |
 | --- | --- |
-| nozzle | 124 × 128 |
-| temperature | 132 × 128 |
-| filament | 136 × 128 |
+| nozzle | 124 × 98 |
+| temperature | 132 × 98 |
+| filament | 136 × 98 |
 | tool | 148 × 54 |
 | feed | 252 × 54 |
 | bed | 408 × 42 |
@@ -293,3 +295,29 @@ Choose Settings and select Simulate. The heading stays fixed as you scroll. Movi
 Choose Settings and Simulate. In the inspector use **Available in preview** to hide optional Labs entries or Snapphonic in Plugins. Open FluidU1 Labs on the simulated screen to see the result. Enable **Plugin recovery** to preview its fixed positions at the start of Labs and end of Plugins. All buttons in this simulation are local examples. The printer decides which entries are actually available.
 
 **Reset preview options** restores the complete example list. These choices do not change your project, install software or connect to a printer.
+
+## Test on your own printer
+
+Requires a firmware build with the **USB** button under **Themes → Installed**. Select **USB preview** in Studio. Put the downloaded file at the top level of the selected USB drive, named exactly `FluidU1.preview`. If your browser adds a number, rename it and replace the old preview. Keep the JSON project for editing.
+
+With the printer idle, open **Themes → Installed → USB** on the printer, then go Home. Only try your own designs. The preview lasts two minutes. Use **Undo** to end it early. The printer returns to your saved theme or the default. No gallery submission or internet connection is required. Signed gallery downloads remain available via **Explore → Sync**.
+
+## Design a compact home screen
+
+Use **Compact · 98 px** on Nozzle, Temperature and Filament. In **Artwork & motion → UI**, place **Other** under one of the cards. Leave 37 px free below it. When space is occupied or the job card takes priority, Other stays on the bed row. Compact cards omit the secondary material detail.
+
+Select **Category tiles** for five settings groups and a direct shortcut to FluidU1 Labs. Choose **Cards** for individual file rows and **Temperature grid** for six temperature tiles on the print page. These options work independently.
+
+Use **UI** to style headings, values, badges, tool indicators and spools. In **Type**, assign separate groups to up to four faces. Choose **64 × 72** before applying an imported font for sharper large digits. Check the memory meter after each change.
+
+Set the dock height to at least 58 px per button for localized captions. Leave room below icons. Use **View → Saver** for still artwork behind the digital, analog or flip clock. The printer keeps its own wake and sleep settings.
+
+### Make it yours
+
+- **Inside a card** sets the alignment, value size, title colour, spacing and footer separately for Nozzle, Temperature and Filament.
+- **Other shortcut → Free position** lets you drag Other on the Home preview or type its exact bounds. A green outline marks a free area. A red outline means the printer will keep Other beside the bed temperature.
+- **Category tiles** and **Temperature grid** have position lists. Change any position to swap two tiles. The controls keep their original functions. Try square or rounded corners and dark categories with colour or accent icons.
+- **Type** can use different fonts for numbers, headings, buttons and remaining labels. Choose a small alphabet or add specific letters for your language. Unavailable characters use the printer’s own font. Check long translated captions and the maximum temperature before sharing.
+- **Sliding marker** moves in both directions. The printer skips the bounce and the slide when busy. Custom clock artwork is still, so normal sleep and touch behaviour stay in place.
+
+These options need renderer 27. Preview on an idle printer before submitting. Check narrow labels and the brightness of the clock against your artwork.

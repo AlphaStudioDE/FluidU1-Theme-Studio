@@ -2,6 +2,10 @@
 
 Design your own touchscreen layout offline. Move cards, resize controls and try the result with simulated printer states. No coding or printer connection is required.
 
+## [Download FluidU1 Theme Studio r70 and SDK](https://github.com/AlphaStudioDE/FluidU1-Theme-Studio/releases/latest)
+
+The original FluidU1 1.0.19 release supports renderer 26. Check the minimum in the SDK panel before exporting. Compact cards, multiple typefaces and larger icons require a printer build with renderer 27. The editor update leaves printer firmware unchanged.
+
 ## Make your first theme
 
 1. Download this repository as a ZIP and extract it. Open **Studio/index.html** in a desktop browser. Keep the Studio folder together.
