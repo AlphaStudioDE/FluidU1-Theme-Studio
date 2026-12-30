@@ -6,6 +6,14 @@ Design your own touchscreen layout offline. Move cards, resize controls and try 
 
 FluidU1 1.3.8 supports renderer 27. The original FluidU1 1.0.19 release supports renderer 26. Check the minimum in the SDK panel before exporting. Compact cards, multiple typefaces and larger icons require a printer build with renderer 27. The editor update leaves printer firmware unchanged.
 
+## Recover the default look
+
+**For firmware with USB Theme Recovery only.** Support is in development. The original FluidU1 1.3.8 release does not support this file.
+
+[Download the recovery kit](https://github.com/AlphaStudioDE/FluidU1-Themes/raw/refs/heads/main/Recovery/FluidU1-Recovery.zip) · [Instructions](https://github.com/AlphaStudioDE/FluidU1-Themes/tree/main/Recovery) · [Empty marker file](https://github.com/AlphaStudioDE/FluidU1-Themes/raw/refs/heads/main/Recovery/FluidU1.safe)
+
+If a theme hides controls or makes them too small to tap, use the kit to restore the default appearance. **Theme creators**, please include the marker and instructions with every theme presentation and release. Keep them separate from the theme installation files.
+
 ## Make your first theme
 
 1. Download this repository as a ZIP and extract it. Open **Studio/index.html** in a desktop browser. Keep the Studio folder together.
