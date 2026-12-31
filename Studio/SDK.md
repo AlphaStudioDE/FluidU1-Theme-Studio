@@ -1,8 +1,25 @@
 # FluidU1 Theme Studio · Creator SDK
 
-**r70 compatibility.** The original FluidU1 1.0.19 release supports renderer 26. For that release, keep the minimum shown in the SDK panel at 26 or below. Renderer 27 features require a newer printer build. Keep your original JSON before editing. The Plugins order retains the old Bespok3D slot for older builds. New builds skip it.
+**FluidU1 Theme Studio 2.0 compatibility.** Check the minimum renderer in the SDK panel before previewing. Features marked 28 require a printer build with renderer 28 or later. A matching firmware version alone cannot confirm support. The original FluidU1 1.0.19 release supports renderer 26. For that release, keep the minimum shown in the SDK panel at 26 or below. Renderer 27 features require a newer printer build. Keep your original JSON before editing. The Plugins order retains the old Bespok3D slot for older builds. New builds skip it.
 
 Design visually by opening **index.html**. No account, printer or developer tools are needed. To generate projects from your own design tools, use **sdk.js**. It works offline and has no package dependencies.
+
+## Explore Signal
+
+Use `sdk.signalFocus()` for larger Home controls and a right-hand progress ring. In the editor, choose **Explore Signal → Signal Focus**. Both layouts follow the printer’s tool numbering preference.
+
+On **Home**, select **Explore Signal…** to browse the six previews offline. Choose **T0 – T3** or **T1 – T4** to match your printer. This changes preview labels for the session only. It never changes tool IDs or the exported design. **Keep my project** closes the preview and restores the previous numbering. **Open Signal project** loads the example into the editor. Use **Undo** to restore your previous design. The printer needs renderer 28 or later to display this example.
+
+Open **Artwork & motion → UI** to edit the live fields underneath the three Home cards. Drag a field or its lower corner to align it with nearby controls. Hold **Alt** to place it by the pixel. The sample print shows 62% progress and a scheduled pause. It sends no commands.
+
+The SDK returns an independent copy on each call. To save an editable project from the folder containing the SDK, run the following in a new Node.js script.
+
+```js
+const sdk = require("./sdk.js");
+const project = sdk.signalExample();
+require("node:fs").writeFileSync("Signal.json", sdk.serialize(project), {flag: "wx"});
+```
+
 
 ## Updating the SDK
 
@@ -182,6 +199,12 @@ Open the file in Studio to adjust it. Run `node sdk.js check Sundial.review.json
 | `art.pose(layer, t)` | X offset, Y offset and opacity at time 0 through 1000 |
 | `art.raster(layer, frame)` | A frame of RGBA bytes, with frame numbering starting at zero |
 
+### Imported icons
+
+Use a plain SVG with a viewBox and paths. In an icon, `currentColor` resolves to off-white or the selected dock ink for an active icon with a custom dock palette. The editor accepts a root `display:block` style and discards it. Convert other styles and text to paths. Only raster pixels reach the printer.
+
+Choose **Icon tint** to recolour every frame while preserving transparency. **Use one colour** applies the displayed colour even if it is already selected. Undo restores the original colours. In the SDK, use `const copy = FluidThemes.art.tintIcon(icon, "#D4FF33")` to create a new layer without modifying the original.
+
 ### Data rules
 
 - Use the exact fields returned by the helpers. A decoration uses an empty role and normal state. Its position is its upper left corner. **All** applies to the five main pages and Details. Finishes and icons require a main screen and a matching role, with x and y both zero. They are centred and clipped to the control. Keep the print actions under device control.
@@ -311,9 +334,14 @@ For `project.art.font`, use the Studio Type panel to generate the following fiel
 
 The printer keeps its native text metrics and supplies missing characters. A font applies to selected live labels. Confirm that you can redistribute the glyphs. Review the exported font name along with your graphics. Exported projects contain no original font files.
 
-### Local USB preview
+### Private themes on your printer
 
-`FluidThemes.usbPreview(project)` validates a project and returns a Uint8Array for the temporary, on-device USB preview. Write it as `FluidU1.preview` without text conversion. The printer must support the USB trial. It cannot be installed or confirmed as a gallery package. Submit the JSON project for normal review.
+`FluidThemes.usbPreview(project)` validates a project and returns a Uint8Array. Save the bytes as `FluidU1.preview`. Keep your editable JSON project and a backup of this file. When the browser supports SHA-256, Studio shows the first 12 hexadecimal characters after export. Hover over **USB / Deck** to see the last export ID again. It describes the exported bytes, so export again after editing. Compare it with the ID on the printer before trying a Deck preview.
+
+1. With the printer idle, choose **Themes → Installed → USB** or send the file from **FluidU1 Deck → Appearance → FluidU1 Theme Studio**. For a network transfer, tap **Reload** in Installed and check the 12-character ID before tapping **Deck** within two minutes.
+2. Open Home so the printer can display the theme. Return to Themes and select **Keep** within the separate two-minute trial. **Undo** or a timeout restores your previous look.
+3. On supported firmware the private theme appears as **Active** in Installed, with the first 12 hexadecimal characters of its SHA-256 digest. It stays on this printer across restarts without a public gallery submission. After switching to a signed gallery theme, find your private file by its ID in **Installed**. Select **Try**, open Home and choose **Keep** to return to it offline. The printer saves one private theme. Keeping another private design replaces it. **Default** clears the private copy. Save your editable project separately.
+4. Older firmware may only offer temporary previews. A private file does not become a signed gallery package.
 
 ## Renderer 27
 
@@ -358,4 +386,169 @@ project.art.design = {
 
 Additional supported code point ranges include U+05D0–05EA, U+0621–063A, U+0641–064A, U+0660–0669, U+0E01–0E2E, U+0E50–0E59, U+1E00–1EFF, U+3041–3096, U+30A1–30FA, U+4E00–9FFF and U+AC00–D7A3. Use a short subset for larger scripts. Native shaping and glyph availability vary by locale. The per-face limit remains 192 glyphs including digits. Across all faces the compiled theme must stay within 2 MiB.
 
-Create still decor layers with scene `Saver` to replace the Home background option behind digital, analog and flip clocks. The clock stays functional and independent of artwork. All rendering limits above apply.
+Create decor layers with scene `Saver` to replace the Home background option behind digital, analog and flip clocks. The clock stays functional and independent of artwork. All rendering limits above apply.
+
+## Component colours and layout compatibility
+
+Renderer 28 supports an optional `art.design.paint` array of five opaque `#RRGGBB` colours in this order.
+
+1. Other background
+2. Other text and icon
+3. Active navigation background
+4. Active navigation icon
+5. Active navigation label
+
+Set `slide` to 1 for the filled navigation marker. Omit `paint` for the classic marker. Projects with artwork can reduce the bed width to 320 px. Try **UI > Place Other beside bed** on a standard 408 px bed card. The printer can relocate the shortcut or restore it inside the bed bar when the proposed rectangle is occupied.
+
+### New controls after a firmware update
+
+Older themes keep working when the printer adds settings. The printer places unknown settings in their original style after the themed entries in their group, before destructive actions. A new category appears under System in the five-group layout.
+
+On free-layout screens, firmware controls registered for automatic placement keep their original position when it is free. Otherwise the printer chooses the nearest free position that fits the entire control. If the additions cannot fit together, the affected page uses its native layout. Other pages keep the theme. Decorative readouts yield to native controls.
+
+You do not need to rebuild a theme to access these controls. A newer SDK is needed to customize them individually. A theme cannot enable disabled commands or override printer safety checks.
+
+## Live printer fields
+
+Open **UI** in the artwork editor and select Home, Print, Motion, Files or Settings. Choose **Compact cards and add field** on Home. On the other four screens, **Compact dock and add progress ring** shortens five standard tabs to leave a square below them. Drag the field or enter its bounds. Undo restores the field and the dock together. The editor uses sample values. The printer reads local status.
+
+### Navigation and action buttons
+
+For a fixed physical slot, use sources 10–13 for measured temperatures, 14–17 for targets or 18–21 for filament names. Each group starts with inlet 1. For example, source 21 always follows inlet 4, whether the display calls it T3 or T4. In MCP use `Slot 4 filament`. The selection on Home has no effect on a fixed binding.
+
+Choose **Compact dock and add button** on Print, Motion, Files or Settings to insert an icon below a standard side dock. On Home use **Compact cards and add button** for a labelled shortcut. Choose the destination under **Button action**. Every main screen supports Home, Print, Files, Settings and Move. Use the page identifier `Motion` for the screen containing axis controls and the action `Move` to open it. File details and nested file views keep their native controls.
+
+Only Home accepts Load filament and Pick up. Only Print accepts Pause and Stop. Pause cannot resume a paused job. Availability checks and confirmations stay with the printer. For a button use a name from `FluidThemes.art.actions` as `action`, set `source` to 0 and disable the bar and ring. Labelled buttons need at least 84 × 32 px. Compact buttons need at least 56 × 56 px and use the printer’s icon. The twelve-entry limit applies across all screens, including buttons.
+
+Renderer 28 accepts up to twelve entries in `art.design.metrics`. Example for an open area below a compact nozzle card
+
+```json
+{"page":"Home","source":0,"x":64,"y":176,"w":124,"h":32,"size":0,"radius":8,"fill":"#20252b","ink":"#ffffff","bar":false}
+```
+
+Source indices follow `FluidThemes.art.signals`, starting at zero. They select nozzle temperature, bed temperature, progress, layer, remaining time, filament, file name, state, nozzle target and bed target. Use sizes 0, 1 or 2 with at least 24, 32 or 48 px height. Minimum width is 44 px. Only progress supports a bar or an optional `ring`. A ring needs a square of at least 56, 72 or 96 px for the chosen size. Turn off the bar before enabling a ring. Controls always have priority. An overlapping field is skipped.
+
+### Build a shortcut with touch feedback
+
+Save this as `shortcut.cjs` next to `sdk.js` and run `node shortcut.cjs`. The Signal example already reserves space for three live fields. Keep progress and layer, then replace the status field with a Files shortcut. The amber line under the shortcut fades after a tap anywhere on an enabled control on Home.
+
+```js
+const sdk = require("./sdk.js");
+const fs = require("node:fs");
+const project = sdk.signalExample();
+const fields = project.art.design.metrics;
+const slot = fields.find(f => f.page === "Home" && f.source === 7);
+slot.source = 0; // Required for action buttons
+slot.action = "Files";
+project.art.layers.push({
+  ...sdk.art.layer("Home"), name: "Touch line",
+  x: slot.x, y: slot.y + slot.h + 1, w: slot.w, h: 4, r: 2,
+  a: "#ffa047", b: "#ffa047", driver: "tap", duration: 480,
+  keys: [[0,0,0,100],[300,0,0,100],[1000,0,0,0]]
+});
+const preview = sdk.usbPreview(project);
+fs.writeFileSync("Shortcut.json", sdk.serialize(project), {flag:"wx"});
+fs.writeFileSync("FluidU1.preview", preview, {flag:"wx"});
+```
+
+Open `Shortcut.json` in Studio to edit the result. Select the line under **Motion** and choose **Test event**. Decorative layers respond across the screen. To scope an effect to a single standard button, use a skin or icon bound to its role. Testing that layer also plays the shared screen effects. A shortcut that opens another page can leave before the effect finishes. No preview is sent automatically.
+
+## Print card and category colours
+
+In **UI**, choose **Print progress → Hero ring · left** or **Hero ring · right** to replace the standard progress bar. The card keeps the existing printer actions. Use the ring on the card or a separate live progress field, depending on where the indicator belongs. The hero uses the navigation fill and icon colours when present. A low contrast pair automatically switches to dark or white lettering.
+
+Choose **Tile colours → Individual** to enable the category hub and temperature grid. Colours stay with the category or heater when moving a tile. The editor offers one colour per category and one stripe per temperature tile.
+
+For SDK projects set `art.design.hero` to 0 for the standard bar, 1 for the left ring or 2 for the right ring. The optional `art.design.tiles` array takes twelve opaque #RRGGBB values in this order.
+
+* Personalization, Network, Printer, Information, System, FluidU1 Labs
+* T0, T1, T2, T3, Bed, Chamber
+
+Set `settings` to 3 and `heatGrid` to 1 to display both sets. These options require renderer 28.
+
+## Animated clock artwork
+
+Renderer 28 accepts `loop` for Saver decor. Each key is [time per thousand, X offset, Y offset, opacity percent, scale percent, rotation degrees]. Four-value keys retain the defaults of 100 percent scale and zero degrees. Use 25–150 percent and −360 to 360 degrees. Transforms pivot around the image centre. Use equal first and last poses for a seamless loop, or make one full turn. Motion is bounded by the rotated footprint, so trim transparent margins before importing. Other scenes retain four-value keys.
+
+Set `art.design.particles` to 0 for none, 1 for snow, 2 for stars or 3 for both. The clock, sleep timeout and wake input stay under printer control. Saver artwork can pause independently of the clock.
+
+### Editable lettering
+
+In Artwork, choose **+ Text**, then choose the weight and optionally set **Last word** to italic with its own colour and size. Select the layer in Design and use **Edit lettering** to revise it. Edits fit the text to the canvas and recalculate the layer dimensions. Replacing it with an image discards the editable text.
+
+Keep the project file for later edits. The optional lettering record belongs to the project only. Loading a project restores the rendered pixels. To revise imported typography, reload the same font locally or choose System sans. The editor does not store a font file or path in the lettering record. A printer preview contains only the rendered layer.
+
+### Live controls through MCP
+
+Read the available signals and actions from `theme_profile.live`. Inspect the current project revision, then send edits with `theme_propose`. This example shortens a default Home card and adds a shortcut below it.
+
+```json
+[
+  {"op":"control","page":"Home","id":"nozzle","h":98},
+  {"op":"live","page":"Home","action":"Files","x":64,"y":176,"w":124,"h":32}
+]
+```
+
+For a readout replace `"action":"Files"` with `"signal":"Bed temperature"`. Use exactly one binding. Progress supports `format` values `label`, `bar` and `ring`. Rings must be square with sides of at least 56, 72 or 96 pixels for size 0, 1 or 2. Live fields support fill, ink, radius and size. The project limit is 12 across all screens.
+
+Use `theme_inspect.live` for the global index and predicted slot. A null slot means no room. A physical printer can reserve more space for native controls. Supply an index to replace a complete field, or use `{"op":"removeLive","page":"Home","index":0}` to remove it. Indices shift after removal. Review the proposed layout before applying it. These operations only edit themes. They cannot invoke a printer action.
+
+### Filament status sticker
+
+Set Status to Sticker, then choose Custom under Sticker colours. In a project file, the optional five colours in art.design.sticker are loaded background, loaded text, shared outline, empty background and empty text. Each is a six-digit RGB colour with a leading #. Choose contrasting text for both states. The sticker stays level on compact cards or when tilting would overlap details. The palette uses renderer 28 and works independently of dock colours.
+
+### Heading styles
+
+In Artwork → UI → Headings, select Uppercase cards (4) for the three Home card titles or Uppercase cards + italic titles (5) to also accent the last word of section titles. Both require renderer 28. Individual title colour settings still apply. The printer uses localized headings and keeps the original title if a conversion is unavailable or too wide. This setting does not change file names or filament names.
+
+### Simulate Home tool controls
+
+Choose Simulate → Home → Ready. In Tool simulation, choose an active cold tool, a parked tool, an active tool ready to feed, or missing status. Select another tool to check its row. The two-line control shows the tool state and available action. A ready hot tool shows separate Retract and Extrude controls. A cold or parked tool shows Load / Unload. In artwork themes on renderer 28, give the Home feed area at least 252 × 88 pixels to show disabled Retract and Extrude labels below Load / Unload while parked and idle. Make room by moving any overlapping live fields first. Smaller layouts keep the single loading button. This selection is local to the simulator and never enters a theme. Firmware always decides whether an operation is available.
+
+### Orbit screensaver
+
+Select Saver in the artwork editor and choose **+ Orbit scene**. The orbit, pilot, reflection and title use all four motion slots. Replace the pilot with your own logo using **Replace graphic…**. Select the title and use **Edit lettering** to change it. Adjust the reflection to fit your logo or remove it to free a motion slot. The layout leaves space for the digital clock. Check placement again if you change the clock style. Undo removes the entire preset in one step immediately after insertion. If the scene exceeds the motion budget, the editor keeps the previous design intact.
+
+### Recover a hidden field
+
+In the artwork editor, open UI and look under Live printer data. If a control occupies the same area as a field or action, the editor offers the nearest free position with the same dimensions. Select **Move … to free space** to accept it. Undo restores the previous position. With no suitable opening, resize the field or make room first. The printer always gives its own controls priority.
+
+In the SDK, `FluidThemes.art.nearestLiveSlot(project, index)` uses the index in the complete metrics list. It returns an available [x, y, width, height] in the project layout or null. It leaves the project unchanged. Additional controls specific to the printer can still reserve space at runtime. MCP proposals that hide a previously visible field are rejected. Move the field and adjust nearby controls within the same proposal.
+
+### Place printer data over artwork
+
+Open **Artwork & motion → UI**, select a live field and adjust **Field background %**. At 0% the image underneath shows through completely. The value, progress bar or ring stays visible in the selected ink colour. Check contrast across all frames of animated artwork.
+
+The optional field property `opacity` accepts integers from 0 to 100. Omission means 100. The MCP live edit accepts the same property for data fields. Action buttons always have solid backgrounds and reject this property. The MCP layout overview approximates transparency against the page colour. Use the full editor for artwork preview.
+
+### Animate a layer when data changes
+
+Choose a layer in **Artwork & motion → Motion**, pick a driver and set its keyframes. Event drivers play once per change. The first reading sets the baseline. Use `open` for an entrance animation or `tap` for press feedback. On the screensaver use still or loop.
+
+| Driver | Starts when |
+| --- | --- |
+| `bedChange`, `nozzleChange` | Measured temperature changes. A different selected nozzle also triggers nozzleChange. |
+| `bedTargetChange`, `nozzleTargetChange` | The requested temperature changes. |
+| `slot1TemperatureChange`, `slot1TargetChange`, `slot1MaterialChange` | The measured temperature, target or filament changes at inlet 1. Replace 1 with 2, 3 or 4 for another inlet. |
+| `progressChange`, `layerChange` | The percentage or layer number changes. |
+| `remainingChange` | The estimate changes by at least one displayed minute. |
+| `materialChange` | The selected material name changes. Two tools with the same material use the same value. |
+| `fileChange` | The active filename changes. |
+| `stateChange` | The job changes state. |
+
+For a short layer indicator, try `driver: "layerChange"`, `duration: 500` and `keys: [[0,0,0,0],[180,0,0,100],[1000,0,0,0]]`. A repeated reading leaves the animation alone. The printer evaluates the trigger locally. The theme receives no script access or filesystem access.
+
+### Animate a custom screensaver logo
+
+In **Artwork & motion**, select **Saver**, import a single image with **+ Saver logo** and open **Motion**. Choose **Split logo…**, place the divider between the symbol and the lettering and choose **Split with shine**. A single reflection crosses both halves after they meet. **Split and animate** keeps just the two entrance animations. **Sweep shine** adds a reflection to an unsplit image.
+
+The SDK uses the same operations. With a single-frame bitmap at index 0 of the project's artwork, choose a divider in pixels from its left edge. Both parts must contain visible pixels.
+
+```js
+const art = project.art;
+const cut = Math.round(art.layers[0].w / 4);
+const pair = FluidThemes.art.splitLogo(art, 0, cut, true);
+art.layers.splice(0, 1, ...pair);
+```
+
+Omit the last argument for motion alone. To keep the image whole, use `art.layers[0] = FluidThemes.art.shine(art, 0)` instead. Each helper returns new layers and leaves the input untouched. Errors leave the original intact. The split uses two of the four animated layers available per screen. Shine uses 10–20 baked frames depending on space. Keep the two durations in sync to preserve the sweep. Save a copy of the original project for later changes to the divider.

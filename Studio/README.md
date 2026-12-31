@@ -1,6 +1,6 @@
 # FluidU1 Theme Studio
 
-**r70 compatibility.** The original FluidU1 1.0.19 release supports renderer 26. For that release, keep the minimum shown in the SDK panel at 26 or below. Renderer 27 features require a newer printer build. Keep your original JSON before editing. The Plugins order retains the old Bespok3D slot for older builds. New builds skip it.
+**FluidU1 Theme Studio 2.0 compatibility.** Check the minimum renderer in the SDK panel before previewing. Features marked 28 require a printer build with renderer 28 or later. A matching firmware version alone cannot confirm support. The original FluidU1 1.0.19 release supports renderer 26. For that release, keep the minimum shown in the SDK panel at 26 or below. Renderer 27 features require a newer printer build. Keep your original JSON before editing. The Plugins order retains the old Bespok3D slot for older builds. New builds skip it.
 
 Open **index.html** in a current desktop browser. This folder runs offline. Keep the HTML, CSS and both JavaScript files together. Try the included Graphite and Marine projects with Open.
 
@@ -298,9 +298,20 @@ Choose Settings and Simulate. In the inspector use **Available in preview** to h
 
 ## Test on your own printer
 
-Requires a firmware build with the **USB** button under **Themes → Installed**. Select **USB preview** in Studio. Put the downloaded file at the top level of the selected USB drive, named exactly `FluidU1.preview`. If your browser adds a number, rename it and replace the old preview. Keep the JSON project for editing.
+Select **USB / Deck** in FluidU1 Theme Studio to export `FluidU1.preview`. Keep your editable JSON project separately. The editor works offline.
 
-With the printer idle, open **Themes → Installed → USB** on the printer, then go Home. Only try your own designs. The preview lasts two minutes. Use **Undo** to end it early. The printer returns to your saved theme or the default. No gallery submission or internet connection is required. Signed gallery downloads remain available via **Explore → Sync**.
+### Over your local network
+
+1. Sign in with a user account in **FluidU1 Deck → Appearance → FluidU1 Theme Studio** on the intended printer. Choose the exported file and select **Send preview**. Only send designs you trust. Uploading does not apply the design.
+2. Within two minutes, open **Themes → Installed → Reload** on the idle printer. Compare the 12 characters shown with the receipt in FluidU1 Deck. If they differ, let the upload expire.
+3. Tap **Deck** on the printer, then go Home. This starts a separate two-minute trial. Return to **Themes** and choose **Keep** to save locally or **Undo** to revert. An inactive trial expires automatically.
+4. Only one upload can wait at a time. If the preview is already queued, wait for it to expire. Older firmware and installations without a signed-in account can use USB.
+
+### From USB
+
+Requires a firmware build with the **USB** button under **Themes → Installed**. Put the downloaded file at the top level of the selected USB drive, named exactly `FluidU1.preview`. If your browser adds a number, rename it and replace the old preview. Keep the JSON project for editing.
+
+With the printer idle, open **Themes → Installed → USB** on the printer, then go Home. Only try your own designs. The preview lasts two minutes. On firmware with private local themes, return to **Themes** after viewing Home and tap **Keep** to save this design on this printer only. Remove the USB drive after confirmation. The active private design appears under **Installed** as **FluidU1.preview** with a 12-character ID. This is the same ID shown by FluidU1 Deck for the same file. Keep a backup. After switching to a gallery theme, select **Try** beside your private ID in **Installed**, open Home and choose **Keep** to restore it. Keeping another private design replaces this one. **Default** clears the private copy. Older firmware only offers a temporary preview. Use **Undo** to end it early. If you do not keep the preview, the printer returns to your saved theme or the default. No gallery submission or internet connection is required. Signed gallery downloads remain available via **Explore → Sync**.
 
 ## Design a compact home screen
 
@@ -310,7 +321,7 @@ Select **Category tiles** for five settings groups and a direct shortcut to Flui
 
 Use **UI** to style headings, values, badges, tool indicators and spools. In **Type**, assign separate groups to up to four faces. Choose **64 × 72** before applying an imported font for sharper large digits. Check the memory meter after each change.
 
-Set the dock height to at least 58 px per button for localized captions. Leave room below icons. Use **View → Saver** for still artwork behind the digital, analog or flip clock. The printer keeps its own wake and sleep settings.
+Set the dock height to at least 58 px per button for localized captions. Leave room below icons. Use **View → Saver** for artwork behind the digital, analog or flip clock. **+ Saver logo** imports an image and gives it a five-pose entrance. In **Motion**, choose Spring logo, Orbit, Hop or Twinkle, or select a pose and edit movement, opacity, rotation and scale. The Particles menu offers snow, stars or both. Leave the centre clear for the clock and check your artwork at full size. Saver animation pauses during printing and when a print is paused. The printer keeps its own wake and sleep settings.
 
 ### Make it yours
 

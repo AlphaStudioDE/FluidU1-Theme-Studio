@@ -2,7 +2,7 @@
 // Project tools for authors. No installation, signing or device communication.
 const FluidThemes = (() => {
  /* public-profile */
- const profile={"firmware":"1.3.8","renderer":27,"schema":1,"layout":{"Home":{"nozzle":[124,98,64,75,124,128,12],"temperature":[132,98,196,75,132,128,12],"filament":[136,98,336,75,136,128,12],"tool":[148,54,64,211,148,54,12],"feed":[124,54,220,211,252,54,12],"bed":[408,42,64,274,408,42,12],"head0":[68,50,64,7,97,58,12],"head1":[68,50,167,7,97,58,12],"head2":[68,50,270,7,97,58,12],"head3":[68,50,373,7,97,58,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Print":{"jobTitle":[424,47,56,0,424,47,12],"thumbnail":[116,122,68,49,116,122,12],"progress":[280,127,192,47,280,127,12],"temperatures":[408,96,64,176,408,96,12],"actions":[424,42,56,278,424,42,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Motion":{"motionTitle":[390,61,74,0,390,61,12],"axisX":[124,35,74,65,124,35,12],"axisY":[124,35,206,65,124,35,12],"axisZ":[124,35,338,65,124,35,12],"stepTitle":[132,24,74,119,132,24,12],"step01":[78,38,211,111,78,38,12],"step1":[78,38,295,111,78,38,12],"step10":[78,38,379,111,78,38,12],"plusY":[73,44,155,162,73,44,12],"minusX":[73,44,74,214,73,44,12],"plusX":[73,44,236,214,73,44,12],"minusY":[73,44,155,266,73,44,12],"plusZ":[126,44,336,162,126,44,12],"minusZ":[126,44,336,214,126,44,12],"homeXY":[73,44,155,214,73,44,12],"homeXYZ":[126,44,336,266,126,44,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Files":{"files":[424,271,56,49,424,271,0],"sources":[372,46,56,0,372,46,12],"fileMenu":[44,40,432,3,44,40,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Settings":{"settings":[424,320,56,0,424,320,0],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]}},"labels":{"nozzle":["Nozzle","Dysza","D\u00fcse"],"temperature":["Temperature","Temperatura","Temperatur"],"filament":["Filament","Filament","Filament"],"tool":["Park","Parkuj","Parken"],"feed":["Load / Unload","Za\u0142aduj / Wycofaj","Laden / Entladen"],"bed":["Bed","St\u00f3\u0142","Bett"],"head0":["T0","T0","T0"],"head1":["T1","T1","T1"],"head2":["T2","T2","T2"],"head3":["T3","T3","T3"],"nav0":["\u2302","\u2302","\u2302"],"nav1":["\u25b7","\u25b7","\u25b7"],"nav2":["\u2725","\u2725","\u2725"],"nav3":["\u25a4","\u25a4","\u25a4"],"nav4":["\u2637","\u2637","\u2637"],"jobTitle":["Job","Zadanie","Auftrag"],"thumbnail":["3D","3D","3D"],"progress":["Progress","Post\u0119p","Fortschritt"],"temperatures":["Temperatures","Temperatury","Temperaturen"],"actions":["Actions","Akcje","Aktionen"],"motionTitle":["Manual movement","Ruch r\u0119czny","Manuelle Bewegung"],"axisX":["X","X","X"],"axisY":["Y","Y","Y"],"axisZ":["Z","Z","Z"],"stepTitle":["Step (mm)","Krok (mm)","Schritt (mm)"],"step01":["0.1","0.1","0.1"],"step1":["1","1","1"],"step10":["10","10","10"],"plusY":["Y+","Y+","Y+"],"minusX":["X\u2212","X\u2212","X\u2212"],"plusX":["X+","X+","X+"],"minusY":["Y\u2212","Y\u2212","Y\u2212"],"plusZ":["Z+","Z+","Z+"],"minusZ":["Z\u2212","Z\u2212","Z\u2212"],"homeXY":["\u2302 XY","\u2302 XY","\u2302 XY"],"homeXYZ":["\u2302 XYZ","\u2302 XYZ","\u2302 XYZ"],"files":["Files","Pliki","Dateien"],"sources":["Local         USB         FTP","Lokalne         USB         FTP","Lokal         USB         FTP"],"fileMenu":["\u2022\u2022\u2022","\u2022\u2022\u2022","\u2022\u2022\u2022"],"settings":["Settings","Ustawienia","Einstellungen"]},"menus":{"EN":{"Settings":["Appearance","FluidU1 Labs","Display","Screen lock","Language","Time zone","Account","Wi-Fi","Ethernet","LAN Mode","Quiet mode","Print preferences","Device calibration","Maintenance","Export time-lapse","Updates","About","System status","Terms of service","Factory reset"],"Labs":["Plugins","Printer options","Spoolman","RFID","BMCU-Klipper","Notifications","FTP Servers","FluidU1 Remote","FluidU1 Android","Remote help","Audio","AI Connect","Tailscale","OctoEverywhere","Codex Voice LAB","Bed mesh","G-code Viewer","Exclude Object LAB","YouTube LAB","External Display","Screen recorder","FluidU1 Vision AI","Timelapse","Top Cover","DIY chamber heater","Filament queue","Storage","Games"],"Plugins":["PrismFlow","BMCU-Klipper","Spoolman","RFID","DIY chamber heater","Snapphonic","Bespok3D"]},"PL":{"Settings":["Wygl\u0105d","FluidU1 Labs","Wy\u015bwietlacz","Blokada ekranu","J\u0119zyk","Strefa czasowa","Konto","Wi-Fi","Ethernet","Tryb LAN","Tryb cichy","Preferencje drukowania","Kalibracja urz\u0105dzenia","Konserwacja","Eksport filmu poklatkowego","Aktualizacje","Informacje","Stan systemu","Warunki korzystania","Ustawienia fabryczne"],"Labs":["Wtyczki","Opcje drukarki","Spoolman","RFID","BMCU-Klipper","Powiadomienia","Serwery FTP","FluidU1 Remote","FluidU1 Android","Pomoc zdalna","Audio","AI Connect","Tailscale","OctoEverywhere","Codex Voice LAB","Siatka sto\u0142u","Podgl\u0105d G-code","Wyklucz obiekt","YouTube LAB","Ekran zewn\u0119trzny","Nagrywanie ekranu","FluidU1 Vision AI","Timelapse","G\u00f3rna pokrywa","Grza\u0142ka komory","Kolejka filamentu","Pami\u0119\u0107","Gry"],"Plugins":["PrismFlow","BMCU-Klipper","Spoolman","RFID","Grza\u0142ka komory","Snapphonic","Bespok3D"]},"DE":{"Settings":["Erscheinungsbild","FluidU1 Labs","Anzeige","Bildschirmsperre","Sprache","Zeitzone","Konto","Wi-Fi","Ethernet","LAN-Modus","Leiser Modus","Druckeinstellungen","Ger\u00e4tekalibrierung","Wartung","Zeitraffer exportieren","Updates","\u00dcber","Systemstatus","Nutzungsbedingungen","Werkseinstellungen"],"Labs":["Plugins","Druckeroptionen","Spoolman","RFID","BMCU-Klipper","Benachrichtigungen","FTP-Server","FluidU1 Remote","FluidU1 Android","Fernhilfe","Audio","AI Connect","Tailscale","OctoEverywhere","Codex Voice LAB","Druckbettnetz","G-Code-Ansicht","Objekt ausschlie\u00dfen","YouTube LAB","Externer Bildschirm","Bildschirmaufnahme","FluidU1 Vision AI","Timelapse","Abdeckung","Kammerheizung","Filamentwarteschlange","Speicher","Spiele"],"Plugins":["PrismFlow","BMCU-Klipper","Spoolman","RFID","Kammerheizung","Snapphonic","Bespok3D"]}},"panels":{"Details":[-8,8,-8,8,true],"Labs":[0,12,-4,4,true],"Plugins":[0,12,-4,4,true],"Dialogs":[-28,28,-32,32,false],"Keyboard":[0,6,0,6,false],"Assistant":[-16,16,-2,2,true],"Panels":[0,12,-4,4,true]},"previews":[{"id":"Audio","panel":"Panels","title":"Audio","rows":["Audio In","Audio Out","Volume"]},{"id":"Storage","panel":"Panels","title":"Storage","rows":["Local","USB"]},{"id":"PrinterOptions","panel":"Panels","title":"Printer options","rows":["Toolhead numbers","Auto-resume after a short power cut","Leveling before print","Faster print start","Power off after print"]},{"id":"Parts","panel":"Panels","title":"Parts","rows":["Prime tower","Part 1","Part 2"]}]};
+ const profile={"firmware":"1.5.0","renderer":28,"schema":1,"layout":{"Home":{"nozzle":[124,98,64,75,124,128,12],"temperature":[132,98,196,75,132,128,12],"filament":[136,98,336,75,136,128,12],"tool":[148,54,64,211,148,54,12],"feed":[124,54,220,211,252,54,12],"bed":[320,42,64,274,408,42,12],"head0":[68,50,64,7,97,58,12],"head1":[68,50,167,7,97,58,12],"head2":[68,50,270,7,97,58,12],"head3":[68,50,373,7,97,58,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Print":{"jobTitle":[424,47,56,0,424,47,12],"thumbnail":[116,122,68,49,116,122,12],"progress":[280,127,192,47,280,127,12],"temperatures":[408,96,64,176,408,96,12],"actions":[424,42,56,278,424,42,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Motion":{"motionTitle":[390,61,74,0,390,61,12],"axisX":[124,35,74,65,124,35,12],"axisY":[124,35,206,65,124,35,12],"axisZ":[124,35,338,65,124,35,12],"stepTitle":[132,24,74,119,132,24,12],"step01":[78,38,211,111,78,38,12],"step1":[78,38,295,111,78,38,12],"step10":[78,38,379,111,78,38,12],"plusY":[73,44,155,162,73,44,12],"minusX":[73,44,74,214,73,44,12],"plusX":[73,44,236,214,73,44,12],"minusY":[73,44,155,266,73,44,12],"plusZ":[126,44,336,162,126,44,12],"minusZ":[126,44,336,214,126,44,12],"homeXY":[73,44,155,214,73,44,12],"homeXYZ":[126,44,336,266,126,44,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Files":{"files":[424,271,56,49,424,271,0],"sources":[372,46,56,0,372,46,12],"fileMenu":[44,40,432,3,44,40,12],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]},"Settings":{"settings":[424,320,56,0,424,320,0],"nav0":[44,40,0,0,56,64,12],"nav1":[44,40,0,64,56,64,12],"nav2":[44,40,0,128,56,64,12],"nav3":[44,40,0,192,56,64,12],"nav4":[44,40,0,256,56,64,12]}},"labels":{"nozzle":["Nozzle","Dysza","D\u00fcse"],"temperature":["Temperature","Temperatura","Temperatur"],"filament":["Filament","Filament","Filament"],"tool":["Park","Parkuj","Parken"],"feed":["Load / Unload","Za\u0142aduj / Wycofaj","Laden / Entladen"],"bed":["Bed","St\u00f3\u0142","Bett"],"head0":["T0","T0","T0"],"head1":["T1","T1","T1"],"head2":["T2","T2","T2"],"head3":["T3","T3","T3"],"nav0":["\u2302","\u2302","\u2302"],"nav1":["\u25b7","\u25b7","\u25b7"],"nav2":["\u2725","\u2725","\u2725"],"nav3":["\u25a4","\u25a4","\u25a4"],"nav4":["\u2637","\u2637","\u2637"],"jobTitle":["Job","Zadanie","Auftrag"],"thumbnail":["3D","3D","3D"],"progress":["Progress","Post\u0119p","Fortschritt"],"temperatures":["Temperatures","Temperatury","Temperaturen"],"actions":["Actions","Akcje","Aktionen"],"motionTitle":["Manual movement","Ruch r\u0119czny","Manuelle Bewegung"],"axisX":["X","X","X"],"axisY":["Y","Y","Y"],"axisZ":["Z","Z","Z"],"stepTitle":["Step (mm)","Krok (mm)","Schritt (mm)"],"step01":["0.1","0.1","0.1"],"step1":["1","1","1"],"step10":["10","10","10"],"plusY":["Y+","Y+","Y+"],"minusX":["X\u2212","X\u2212","X\u2212"],"plusX":["X+","X+","X+"],"minusY":["Y\u2212","Y\u2212","Y\u2212"],"plusZ":["Z+","Z+","Z+"],"minusZ":["Z\u2212","Z\u2212","Z\u2212"],"homeXY":["\u2302 XY","\u2302 XY","\u2302 XY"],"homeXYZ":["\u2302 XYZ","\u2302 XYZ","\u2302 XYZ"],"files":["Files","Pliki","Dateien"],"sources":["Local         USB         FTP","Lokalne         USB         FTP","Lokal         USB         FTP"],"fileMenu":["\u2022\u2022\u2022","\u2022\u2022\u2022","\u2022\u2022\u2022"],"settings":["Settings","Ustawienia","Einstellungen"]},"menus":{"EN":{"Settings":["Appearance","FluidU1 Labs","Display","Screen lock","Language","Time zone","Account","Wi-Fi","Ethernet","LAN Mode","Quiet mode","Print preferences","Device calibration","Maintenance","Export time-lapse","Updates","About","System status","Terms of service","Factory reset"],"Labs":["Plugins","Printer options","Spoolman","RFID","BMCU-Klipper","Notifications","FTP Servers","FluidU1 Remote","FluidU1 Android","Remote help","Audio","AI Connect","Tailscale","OctoEverywhere","Codex Voice LAB","Bed mesh","G-code Viewer","Exclude Object LAB","YouTube LAB","External Display","Screen recorder","FluidU1 Vision AI","Timelapse","Top Cover","DIY chamber heater","Filament queue","Storage","Games"],"Plugins":["PrismFlow","BMCU-Klipper","Spoolman","RFID","DIY chamber heater","Snapphonic","Bespok3D"]},"PL":{"Settings":["Wygl\u0105d","FluidU1 Labs","Wy\u015bwietlacz","Blokada ekranu","J\u0119zyk","Strefa czasowa","Konto","Wi-Fi","Ethernet","Tryb LAN","Tryb cichy","Preferencje drukowania","Kalibracja urz\u0105dzenia","Konserwacja","Eksport filmu poklatkowego","Aktualizacje","Informacje","Stan systemu","Warunki korzystania","Ustawienia fabryczne"],"Labs":["Wtyczki","Opcje drukarki","Spoolman","RFID","BMCU-Klipper","Powiadomienia","Serwery FTP","FluidU1 Remote","FluidU1 Android","Pomoc zdalna","Audio","AI Connect","Tailscale","OctoEverywhere","Codex Voice LAB","Siatka sto\u0142u","Podgl\u0105d G-code","Wyklucz obiekt","YouTube LAB","Ekran zewn\u0119trzny","Nagrywanie ekranu","FluidU1 Vision AI","Timelapse","G\u00f3rna pokrywa","Grza\u0142ka komory","Kolejka filamentu","Pami\u0119\u0107","Gry"],"Plugins":["PrismFlow","BMCU-Klipper","Spoolman","RFID","Grza\u0142ka komory","Snapphonic","Bespok3D"]},"DE":{"Settings":["Erscheinungsbild","FluidU1 Labs","Anzeige","Bildschirmsperre","Sprache","Zeitzone","Konto","Wi-Fi","Ethernet","LAN-Modus","Leiser Modus","Druckeinstellungen","Ger\u00e4tekalibrierung","Wartung","Zeitraffer exportieren","Updates","\u00dcber","Systemstatus","Nutzungsbedingungen","Werkseinstellungen"],"Labs":["Plugins","Druckeroptionen","Spoolman","RFID","BMCU-Klipper","Benachrichtigungen","FTP-Server","FluidU1 Remote","FluidU1 Android","Fernhilfe","Audio","AI Connect","Tailscale","OctoEverywhere","Codex Voice LAB","Druckbettnetz","G-Code-Ansicht","Objekt ausschlie\u00dfen","YouTube LAB","Externer Bildschirm","Bildschirmaufnahme","FluidU1 Vision AI","Timelapse","Abdeckung","Kammerheizung","Filamentwarteschlange","Speicher","Spiele"],"Plugins":["PrismFlow","BMCU-Klipper","Spoolman","RFID","Kammerheizung","Snapphonic","Bespok3D"]}},"panels":{"Details":[-8,8,-8,8,true],"Labs":[0,12,-4,4,true],"Plugins":[0,12,-4,4,true],"Dialogs":[-28,28,-32,32,false],"Keyboard":[0,6,0,6,false],"Assistant":[-16,16,-2,2,true],"Panels":[0,12,-4,4,true]},"previews":[{"id":"Audio","panel":"Panels","title":"Audio","rows":["Audio In","Audio Out","Volume"]},{"id":"Storage","panel":"Panels","title":"Storage","rows":["Local","USB"]},{"id":"PrinterOptions","panel":"Panels","title":"Printer options","rows":["Toolhead numbers","Auto-resume after a short power cut","Leveling before print","Faster print start","Power off after print"]},{"id":"Parts","panel":"Panels","title":"Parts","rows":["Prime tower","Part 1","Part 2"]}]};
  /* end-profile */
  const layout=profile.layout;
  const copy=v=>JSON.parse(JSON.stringify(v));
@@ -32,7 +32,8 @@ const FluidThemes = (() => {
  const validLabsOrder=order=>permutation(order,profile.menus.EN.Labs.length);
  const validOrder=order=>permutation(order,profile.menus.EN.Settings.length-1);
  const scenes=Object.freeze(["All",...Object.keys(layout),...Object.keys(profile.panels),"Saver"]);
- const drivers=["still","loop","bed","nozzle","progress","printing","paused","heating","idle","complete"];
+ const drivers=["still","loop","bed","nozzle","progress","printing","paused","heating","idle","complete","open","tap","bedChange","nozzleChange","progressChange","stateChange","layerChange","remainingChange","materialChange","fileChange","nozzleTargetChange","bedTargetChange",
+  "slot1TemperatureChange", "slot2TemperatureChange", "slot3TemperatureChange", "slot4TemperatureChange", "slot1TargetChange", "slot2TargetChange", "slot3TargetChange", "slot4TargetChange", "slot1MaterialChange", "slot2MaterialChange", "slot3MaterialChange", "slot4MaterialChange"];
  const kinds=["decor","skin","icon"],states=["normal","pressed","active","disabled"];
  const shapes=["round","cut","ellipse","hex","diamond","pixels"];
  const effects=["solid","gradient","glass","bevel","neon","shadow","outline"];
@@ -43,11 +44,23 @@ const FluidThemes = (() => {
  const viewLimits=Object.freeze(Object.fromEntries(Object.entries(profile.panels).map(([id,row])=>[id,Object.freeze(row)])));
  const viewStyle=scene=>({x:scene==="Keyboard"?3:0,y:scene==="Keyboard"?3:0,
   flip:false,radius:scene==="Keyboard"?6:10,surface:"#24313c",edge:"#71e2ce"});
- const designLimits={heading:2,value:2,chip:2,marker:2,spool:2,labels:1,bounce:1,slide:1,shortcut:6,files:3,settings:3,saver:1,heatGrid:1};
+ const designLimits={heading:5,value:2,chip:3,marker:3,spool:3,labels:1,bounce:1,slide:1,shortcut:6,files:4,settings:4,saver:1,heatGrid:1,hero:2,particles:3,smallUnits:1,readyTiles:1,fileAccent:1,jelly:1,springControls:1,nozzleNames:1,mutedTarget:1,pillTabs:1,tapBurst:1};
  const parts=Object.fromEntries(["nozzle","temperature","filament"].flatMap(id=>Object.entries({Heading:3,Align:3,Value:3,Inset:8,Footer:3}).map(([k,v])=>[id+k,v])));
  const finish={tileStyle:2,dockSize:2,tileCorners:3,heatCorners:3,fileCorners:3};
  const orderKeys=["tileOrder","heatOrder"];
- const composed=d=>!!d&&[...Object.keys(parts),...orderKeys,"other",...Object.keys(finish)].some(k=>Object.hasOwn(d,k));
+ const signals=Object.freeze(["Nozzle temperature","Bed temperature","Progress","Layer","Remaining","Filament","File name","State","Nozzle target","Bed target",
+  ...["temperature","target","filament"].flatMap(kind=>[1,2,3,4].map(slot=>"Slot "+slot+" "+kind))]);
+ const actions=Object.freeze(["Home","Print","Files","Settings","Move","Load filament","Pick up","Pause","Stop"]);
+ const liveScreens=Object.freeze(["Home","Print","Files","Settings","Motion"]);
+ const validMetric=v=>v&&exact(v,["page","source","x","y","w","h","radius","fill","ink","size","bar",...(Object.hasOwn(v,"ring")?["ring"]:[]),...(Object.hasOwn(v,"action")?["action"]:[]),...(Object.hasOwn(v,"opacity")?["opacity"]:[])])&&
+  (!Object.hasOwn(v,"opacity")||(!Object.hasOwn(v,"action")&&integer(v.opacity,0,100)))&&
+  (!Object.hasOwn(v,"action")||actions.includes(v.action)&&v.source===0&&(v.w>=84||v.page!=="Home"&&v.w>=56&&v.h>=56)&&v.h>=32&&
+   (actions.indexOf(v.action)<5||v.page===(actions.indexOf(v.action)<7?"Home":"Print")))&&
+  liveScreens.includes(v.page)&&integer(v.source,0,signals.length-1)&&integer(v.size,0,2)&&
+  integer(v.w,44,480)&&integer(v.h,[24,32,48][v.size],320)&&integer(v.x,0,480-v.w)&&integer(v.y,0,320-v.h)&&
+  integer(v.radius,0,Math.min(24,v.w>>1,v.h>>1))&&rgb(v.fill)&&rgb(v.ink)&&typeof v.bar==="boolean"&&(!v.bar||v.source===2)&&
+  (!Object.hasOwn(v,"ring")||typeof v.ring==="boolean"&&(!v.ring||v.source===2&&!v.bar&&v.w===v.h&&v.w>=[56,72,96][v.size]));
+ const composed=d=>!!d&&[...Object.keys(parts),...orderKeys,"paint","sticker","other",...Object.keys(finish)].some(k=>Object.hasOwn(d,k));
  const knobs={...designLimits,...parts,...finish};
  const validShortcut=r=>Array.isArray(r)&&r.length===4&&integer(r[2],84,220)&&integer(r[3],36,80)&&integer(r[0],0,480-r[2])&&integer(r[1],0,320-r[3]);
  const tilePermutation=a=>Array.isArray(a)&&a.length===6&&new Set(a).size===6&&a.every(i=>integer(i,0,5));
@@ -67,7 +80,7 @@ const FluidThemes = (() => {
        !integer(p.radius,0,18)||!rgb(p.surface)||!dark(p.surface)||!rgb(p.edge))return "Check panel limits and keep each surface channel at 90 or below";
    }
   }
-  if("design" in art&&(!art.design||typeof art.design!=="object"||Array.isArray(art.design)||(art.design.shortcut===6)!==Object.hasOwn(art.design,"other")||Object.entries(art.design).some(([k,v])=>k==="other"?!validShortcut(v):orderKeys.includes(k)?!tilePermutation(v):!Object.hasOwn(knobs,k)||!integer(v,0,knobs[k]))))return "Invalid design settings";
+  if("design" in art&&(!art.design||typeof art.design!=="object"||Array.isArray(art.design)||(art.design.shortcut===6)!==Object.hasOwn(art.design,"other")||Object.entries(art.design).some(([k,v])=>k==="surfaces"?(!Array.isArray(v)||v.length!==8||!v.every(rgb)):k==="tiles"?(!Array.isArray(v)||v.length!==12||!v.every(rgb)):k==="metrics"?(!Array.isArray(v)||v.length>12||!v.every(validMetric)):(k==="paint"||k==="sticker")?(!Array.isArray(v)||v.length!==5||!v.every(rgb)):k==="other"?!validShortcut(v):orderKeys.includes(k)?!tilePermutation(v):!Object.hasOwn(knobs,k)||!integer(v,0,knobs[k]))))return "Invalid design settings";
   if("font" in art&&!art.font||"faces" in art&&(!art.font||!Array.isArray(art.faces)||!integer(art.faces.length,1,3)))return "Choose up to four typefaces";
   let used=0;
   for(const f of faces(art)){
@@ -88,16 +101,22 @@ const FluidThemes = (() => {
   }
   return ""
  }
+ const saverLoop=l=>l.scene==="Saver"&&l.driver==="loop";
+ function motionArea(l){
+  if(!saverLoop(l))return l.w*l.h;
+  const scale=Math.max(...l.keys.map(k=>k[4]??100));
+  return Math.max(l.w*l.h,Math.ceil((l.w*l.w+l.h*l.h)*scale*scale/10000))
+ }
  function cost(art){
   const count=art.layers.length;
-  let bytes=1036+count*64+(extended(art)?92+(advanced(art)?12:0)+(composed(art.design)?32:0)+(art.design?.other?8:0)+faces(art).reduce((n,f)=>n+(advanced(art)?4:0)+(cell(f)+4)*f.chars.length,0):0);
-  for(const a of art.layers)bytes+=4*a.w*a.h*a.frames;
+  let bytes=1036+count*64+(extended(art)?92+(advanced(art)?12:0)+(composed(art.design)?32:0)+(art.design?.other?8:0)+(art.design?.paint?16:0)+(art.design?.sticker?16:0)+(art.design?.tiles?36:0)+(art.design?.surfaces?24:0)+20*(art.design?.metrics?.length||0)+faces(art).reduce((n,f)=>n+(advanced(art)?4:0)+(cell(f)+4)*f.chars.length,0):0);
+  for(const a of art.layers)bytes+=4*a.w*a.h*a.frames+(saverLoop(a)?16:0);
   let pixels=0,dynamic=0,animations=0;
   for(const scene of scenes.slice(1)){
    let p=0,m=0,n=0;
    for(const a of art.layers)if(a.scene===scene||a.scene==="All"){
     p+=a.w*a.h;
-    if(a.driver!=="still"){m+=a.w*a.h;n++}
+    if(a.driver!=="still"){m+=motionArea(a);n++}
    }
    pixels=Math.max(pixels,p);dynamic=Math.max(dynamic,m);animations=Math.max(animations,n)
   }
@@ -111,12 +130,17 @@ const FluidThemes = (() => {
   const used=new Set();
   for(const [i,l] of art.layers.entries()){
    const error=m=>["Artwork "+(i+1)+" · "+m];
-   if(!exact(l,Object.keys(layerArt()))||!text(l.name)||!l.name.trim()||!scenes.includes(l.scene)||!kinds.includes(l.kind)||
+   const style=l?.lettering;
+   if(style!==undefined&&(!exact(style,["value","size","ink","bold","accent","accentSize","accentInk","local"])||
+      !text(style.value)||!style.value.trim()||!integer(style.size,8,120)||!integer(style.accentSize,8,120)||
+      !rgb(style.ink)||!rgb(style.accentInk)||[style.bold,style.accent,style.local].some(v=>typeof v!=="boolean")||
+      l.kind!=="decor"||l.shape!=="pixels"||(l.frames!==1&&!(saverLoop(l)&&integer(l.frames,10,20)))))return error("Invalid editable lettering");
+   if(!exact(l,[...Object.keys(layerArt()),...(style===undefined?[]:["lettering"])])||!text(l.name)||!l.name.trim()||!scenes.includes(l.scene)||!kinds.includes(l.kind)||
       !states.includes(l.state)||!shapes.includes(l.shape)||!effects.includes(l.effect)||!drivers.includes(l.driver)||
       !rgb(l.a)||!rgb(l.b)||typeof l.role!=="string"||!integer(l.x,0,479)||!integer(l.y,0,319)||
       !integer(l.w,1,480-l.x)||!integer(l.h,1,320-l.y)||!integer(l.r,0,160)||
       !integer(l.frames,1,24)||!integer(l.duration,100,30000)||typeof l.rgba!=="string")return error("Check layer fields and bounds");
-   if(l.scene==="Saver"&&(l.kind!=="decor"||l.driver!=="still"))return error("Use still artwork on the screensaver");
+   if(l.scene==="Saver"&&(l.kind!=="decor"||!["still","loop"].includes(l.driver)))return error("Use still artwork or a loop on the screensaver");
    if(l.kind==="decor"){
     if(l.role!==""||l.state!=="normal")return error("Decorations have no control state")
    }else{
@@ -134,7 +158,7 @@ const FluidThemes = (() => {
       l.driver==="still"&&(l.keys.length!==1||l.frames!==1))return error("Choose 1–5 poses, starting at zero. Use a driver for motion");
    let prev=-1;
    for(const k of l.keys){
-    if(!Array.isArray(k)||k.length!==4||!integer(k[0],prev+1,1000)||!integer(k[1],-l.x,480-l.x-l.w)||
+    if(!Array.isArray(k)||(k.length!==4&&!(saverLoop(l)&&k.length===6&&integer(k[4],25,150)&&integer(k[5],-360,360)))||!integer(k[0],prev+1,1000)||!integer(k[1],-l.x,480-l.x-l.w)||
       !integer(k[2],-l.y,320-l.y-l.h)||!integer(k[3],0,100)||l.kind!=="decor"&&(k[1]||k[2]))
       return error("Check pose times, opacity and movement inside the canvas");
     prev=k[0]
@@ -152,7 +176,10 @@ const FluidThemes = (() => {
   t=Math.min(1000,Math.max(0,Math.floor(t)));
   let a=layer.keys[0],b=a;
   for(const k of layer.keys){b=k;if(k[0]>=t)break;a=k}
-  return [1,2,3].map(i=>a[i]+Math.trunc((b[i]-a[i])*(t-a[0])/(b[0]-a[0]||1)))
+  return (saverLoop(layer)?[1,2,3,4,5]:[1,2,3]).map(i=>{
+   const start=a[i]??(i===4?100:0),end=b[i]??(i===4?100:0);
+   return start+Math.trunc((end-start)*(t-a[0])/(b[0]-a[0]||1))
+  })
  }
  function readable(ink,fill){
   function light(c){return c.slice(1).match(/../g).reduce((s,v,i)=>s+[21,72,7][i]*parseInt(v,16),0)}
@@ -196,7 +223,146 @@ const FluidThemes = (() => {
   return out
  }
 
- const artTools=Object.freeze({viewStyle,viewLimits,raster,create:artwork,layer:layerArt,validate:artCheck,cost,pose,readable,scenes,drivers,kinds,shapes,states,effects,transitions});
+function slotClear(home,[x,y,w,h]){
+ return x>=0&&y>=0&&x+w<=480&&y+h<=320&&!home.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y)
+}
+function placeControl(home,slot){
+ if(!slot||slotClear(home,slot))return slot;
+ for(const y of [0,...home.map(r=>r.y+r.h)])for(const x of [0,...home.map(r=>r.x+r.w)]){
+  const next=[x,y,slot[2],slot[3]];
+  if(slotClear(home,next))return next
+ }
+ return null
+}
+function metricSpace(design,scene){
+ const used=design.pages[scene].map(r=>({...r}));
+ const opt=design.art?.design;
+ if(scene==="Home"&&opt?.shortcut>=3){
+  const src=used.find(r=>r.id===["nozzle","temperature","filament"][opt.shortcut-3]);
+  const slot=placeControl(used,opt.other??(src?[src.x,src.y+src.h+1,src.w,36]:null));
+  if(slot){const [x,y,w,h]=slot;used.push({x,y,w,h})}
+ }
+ return used
+}
+ function liveLayout(project,page){
+  const used=metricSpace(project,page),out=[];
+  for(const [index,m] of (project.art?.design?.metrics||[]).entries()){
+   if(m.page!==page)continue;
+   const rect=[m.x,m.y,m.w,m.h],slot=slotClear(used,rect)?rect:null;
+   if(slot)used.push({x:slot[0],y:slot[1],w:m.w,h:m.h});
+   out.push({...m,index,binding:m.action||signals[m.source],slot})
+  }
+  return out
+ }
+ function nearestLiveSlot(project,index){
+  const v=project.art?.design?.metrics?.[index];
+  if(!v||!validMetric(v))return null;
+  const taken=metricSpace(project,v.page);
+  for(const item of liveLayout(project,v.page)){
+   if(item.index!==index&&item.slot)taken.push(item)
+  }
+  const {x,y,w,h}=v;
+  const xs=new Set([x,0,480-w]),ys=new Set([y,0,320-h]);
+  for(const r of taken){
+   xs.add(r.x-w);xs.add(r.x+r.w);ys.add(r.y-h);ys.add(r.y+r.h)
+  }
+  let best=null,dist=Infinity;
+  for(const top of ys)for(const left of xs){
+   const d=(x-left)**2+(y-top)**2;
+   if(d<dist&&slotClear(taken,[left,top,w,h])){
+    best=[left,top,w,h];dist=d
+   }
+  }
+  return best
+ }
+ // Bake a highlight once in the editor. Frame zero stays pixel-exact.
+ function saverImage(art,index,allowText=false){
+  const invalid=artCheck(art)[0];if(invalid)throw Error(invalid);
+  const l=art.layers[index];
+  if(!Number.isInteger(index)||!l||l.scene!=="Saver"||l.shape!=="pixels"||l.frames!==1||(!allowText&&l.lettering))
+   throw Error("Select a single-frame screensaver image.");
+  return l
+ }
+ function tintIcon(layer,color){
+  if(layer?.kind!=="icon"||layer.shape!=="pixels"||!integer(layer.w,1,48)||!integer(layer.h,1,48)||
+     !integer(layer.frames,1,24)||!rgb(color))throw Error("Choose an imported icon and an RGB colour.");
+  const length=4*layer.w*layer.h*layer.frames;
+  if(typeof layer.rgba!=="string"||layer.rgba.length!==4*Math.ceil(length/3))throw Error("Invalid icon size");
+  const raw=atob(layer.rgba);
+  if(raw.length!==length)throw Error("Invalid icon pixels");
+  const bytes=new Uint8Array(length),ink=parseInt(color.slice(1),16);
+  for(let i=0;i<length;i+=4){
+   bytes[i+3]=raw.charCodeAt(i+3);
+   if(bytes[i+3]){bytes[i]=ink>>>16;bytes[i+1]=ink>>>8;bytes[i+2]=ink}
+  }
+  return {...layer,a:color,rgba:packRGBA(bytes)}
+ }
+ function packRGBA(bytes){
+  let raw="";
+  for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  return btoa(raw)
+ }
+ function shineCount(art,l,reserve){
+  const stride=4*l.w*l.h;
+  const frames=Math.min(20,1+Math.floor((2097152-reserve-cost(art).bytes-(saverLoop(l)?0:16))/stride));
+  if(frames<10)throw Error("Reduce the image size to fit the shine effect.");
+  return frames
+ }
+ function highlightFrames(l,frames){
+  const stride=4*l.w*l.h;
+  const pixels=raster(l),out=new Uint8Array(stride*frames);
+  const width=Math.max(2,l.w*.16),first=Math.floor(frames*.3),last=Math.floor(frames*.85);
+  for(let f=0;f<frames;f++){
+   const offset=f*stride;
+   out.set(pixels,offset);
+   if(f<first||f>=last)continue;
+   const centre=((f-first+.5)/(last-first)*1.3-.15)*l.w;
+   for(let y=0;y<l.h;y++){
+    const x0=centre+(.5-(y+.5)/l.h)*l.w*.21;
+    for(let x=Math.max(0,Math.floor(x0-width));x<Math.min(l.w,x0+width);x++){
+     const i=offset+(y*l.w+x)*4;
+     if(!out[i+3])continue;
+     const gain=.86*Math.max(0,1-Math.abs(x+.5-x0)/width);
+     for(let c=i;c<i+3;c++)out[c]+=Math.round((255-out[c])*gain)
+    }
+   }
+  }
+  return {out,frames}
+ }
+ function splitLogo(art,index,cut,highlight=false){
+   const l=saverImage(art,index);
+   if(!integer(cut,1,l.w-1)||typeof highlight!=="boolean")throw Error("Choose a pixel boundary inside the image.");
+   if(art.layers.length>=96)throw Error("Free a layer before splitting the logo.");
+   const {out:bytes,frames}=highlight?highlightFrames(l,shineCount(art,l,80)):{out:raster(l),frames:1};
+   function piece(offset,w,name,keys){
+    const rgba=new Uint8Array(w*l.h*4*frames);
+    for(let y=0;y<l.h*frames;y++){
+     const start=(y*l.w+offset)*4;
+     rgba.set(bytes.subarray(start,start+w*4),y*w*4)
+    }
+    if(!rgba.some((b,i)=>i%4===3&&b))throw Error("Move the divider so both parts contain visible pixels.");
+    return {...l,x:l.x+offset,w,name:l.name.slice(0,39)+" · "+name,frames,rgba:packRGBA(rgba),driver:"loop",duration:4200,keys}
+   }
+   const up=-Math.min(12,l.y),slide=Math.min(24,480-l.x-l.w)||-Math.min(24,l.x+cut);
+   const icon=piece(0,cut,"Mark",[[0,0,0,0,68,-5],[160,0,up,100,110,3],[300,0,0,100,100,0],[840,0,0,100,100,0],[1000,0,0,0,68,-5]]);
+   const word=piece(cut,l.w-cut,"Text",[[0,slide,0,0],[140,slide,0,0],[300,0,0,100],[840,0,0,100],[1000,slide,0,0]]);
+   const layers=art.layers.slice();
+   layers.splice(index,1,icon,word);
+   const error=artCheck({...art,layers})[0];if(error)throw Error(error);
+   return [icon,word]
+ }
+ function shine(art,index){
+  const l=saverImage(art,index,true),frames=shineCount(art,l,0);
+  const layers=art.layers.slice();
+  layers[index]={...l,driver:"loop",duration:saverLoop(l)?l.duration:4200};
+  const guard=artCheck({...art,layers})[0];if(guard)throw Error(guard);
+  const {out}=highlightFrames(l,frames);
+  const next={...layers[index],frames,rgba:packRGBA(out)};
+  layers[index]=next;
+  const error=artCheck({...art,layers})[0];if(error)throw Error(error);
+  return next
+ }
+ const artTools=Object.freeze({tintIcon,splitLogo,shine,slotClear,placeControl,metricSpace,nearestLiveSlot,signals,actions,viewStyle,viewLimits,raster,create:artwork,layer:layerArt,validate:artCheck,cost,pose,readable,scenes,drivers,kinds,shapes,states,effects,transitions});
  function validate(d){
   const errors=[];
   const custom=!!d&&Object.hasOwn(d,"art");
@@ -224,7 +390,7 @@ const FluidThemes = (() => {
     const h=a.id==="feed"&&a.w<252?96:a.id.startsWith("head")&&a.w<97?68:minH;
     if(!(custom?rgb:dark)(a.fill)||!rgb(a.ink)||!integer(a.size,8,48)||!integer(a.opacity,0,100)||!text(a.caption))
       errors.push(label+"has invalid styling");
-    if(!integer(a.w,w,480)||!integer(a.h,h,320)||!integer(a.x,0,480-a.w)||!integer(a.y,0,320-a.h)||
+    if(!integer(a.w,a.id==="bed"&&!custom?408:w,480)||!integer(a.h,h,320)||!integer(a.x,0,480-a.w)||!integer(a.y,0,320-a.h)||
        !integer(a.radius,0,Math.min(24,a.w/2,a.h/2))||
        (["files","settings"].includes(a.id)&&(a.w!==w||a.h!==h||a.radius!==0))){
       errors.push(label+"needs valid bounds, corner radius and at least "+w+" × "+h+" pixels");continue;
@@ -524,7 +690,28 @@ const FluidThemes = (() => {
  }
  function arrangeMotion(project,mode){
   const next=JSON.parse(serialize(project));
-  if(!["pad","step"].includes(mode))throw Error("Choose pad or step");
+  if(mode==="wideZ"){
+   next.art??=artwork();
+   const rows=next.pages.Motion,rail=rows.filter(r=>r.id.startsWith("nav"));
+   const left=rail.every(r=>r.x>=424)?12:68;
+   const place=(id,x,y,w,h,radius,fill="#1a1a1f",ink="#f7f7f5")=>{
+    const row=rows.find(v=>v.id===id);
+    Object.assign(row,{x:left+x,y,w,h,radius,fill,ink,opacity:100});
+   };
+   place("motionTitle",0,0,400,61,0,"#111113");
+   place("stepTitle",0,117,132,24,0,"#111113","#bdbecc");
+   for(let i=0;i<3;i++){
+    place("axis"+"XYZ"[i],135*i,64,130,40,14);
+    place(["step01","step1","step10"][i],136+89*i,109,86,40,16,"#292931");
+    place(["plusZ","minusZ","homeXYZ"][i],247,155+54*i,153,49,18,i===2?"#d4ff33":"#292931",i===2?"#111113":"#f7f7f5");
+   }
+   for(const [id,x,y] of [["plusY",1,0],["minusX",0,1],["homeXY",1,1],["plusX",2,1],["minusY",1,2]]){
+    place(id,81*x,155+54*y,76,49,16,id==="homeXY"?"#f7f7f5":"#292931",id==="homeXY"?"#111113":"#f7f7f5");
+   }
+   serialize(next);
+   return next
+  }
+  if(!["pad","step"].includes(mode))throw Error("Choose pad, step or wideZ");
   const horizontal=mode==="pad",axis=horizontal?"x":"y",size=horizontal?"w":"h";
   const groups=horizontal?[["minusX","plusX","minusY","plusY","homeXY"],["plusZ","minusZ","homeXYZ"]]:
    [["axisX","axisY","axisZ"],["stepTitle","step01","step1","step10"]];
@@ -584,6 +771,8 @@ const FluidThemes = (() => {
   if(project.art&&extended(project.art))reasons.push([26,"panel layouts or live type"]);
   if(project.art&&(advanced(project.art)||project.art.layers.length>48||project.art.layers.some(l=>l.scene==="Saver"||l.kind==="icon"&&(l.w>36||l.h>36))))reasons.push([27,"expanded artwork"]);
   if(Home.some(a=>["nozzle","temperature","filament"].includes(a.id)&&a.h<128))reasons.push([27,"compact cards"]);
+  if(project.art?.layers?.some(l=>drivers.indexOf(l.driver)>=10))reasons.push([28,"event animation"]);
+  if(project.art?.design?.settings===4||project.art?.design?.heading>=3||project.art?.design?.marker===3||project.art?.design?.spool===3||project.art?.design?.nozzleNames||project.art?.design?.tapBurst||project.art?.design?.pillTabs||project.art?.design?.mutedTarget||project.art?.design?.springControls||project.art?.design?.jelly||project.art?.design?.files===4||project.art?.design?.fileAccent||project.art?.design?.surfaces||project.art?.design?.readyTiles||project.art?.design?.chip===3||project.art?.design?.smallUnits||project.art?.design?.particles||project.art?.layers?.some(saverLoop)||project.art?.design?.tiles||project.art?.design?.hero||project.art?.design?.metrics?.length||project.art?.design?.paint||project.art?.design?.sticker||Home.some(a=>a.id==="bed"&&a.w<408))reasons.push([28,"component colours or narrow bed"]);
   return {minimum:reasons.at(-1)?.[0]??null,reasons};
  }
  // Shared, data-only operations for Studio and the optional stdio adapter.
@@ -602,7 +791,11 @@ const FluidThemes = (() => {
    swap:[{page,first:id,second:id},["page","first","second"]],
    home:[{mode:options(["left","right","top","bottom","stack","split","toolsLeft","toolsRight"])},["mode"]],
    dock:[{page,side:options(["left","right"])},["side"]],
-   motion:[{mode:options(["pad","step"])},["mode"]],
+   live:[{page:options(liveScreens),index:number(0,11),signal:options(signals),action:options(actions),
+    x:number(0,479),y:number(0,319),w:number(44,480),h:number(24,320),radius:number(0,24),fill:colour,ink:colour,
+    size:number(0,2),opacity:number(0,100),format:options(["label","bar","ring"])},["page","x","y","w","h"]],
+   removeLive:[{page:options(liveScreens),index:number(0,11)},["page","index"]],
+   motion:[{mode:options(["pad","step","wideZ"])},["mode"]],
    print:[{id,direction:options(["up","down","flip"])},["id","direction"]],
    contrast:[{},[]],
    panel:[{panel:options(panels),x:number(-48,48),y:number(-48,48),radius:number(0,18),flip:{type:"boolean"},surface:colour,edge:colour},["panel"]],
@@ -660,6 +853,8 @@ const FluidThemes = (() => {
     fields[k]=Object.entries(layout[k]).map(([id,[minW,minH]])=>({id,label:profile.labels[id][0],minW,minH}));
    const {Settings,Labs,Plugins}=profile.menus.EN;
    return copy({firmware:profile.firmware,renderer:profile.renderer,screen:[480,320],controls:fields,
+    live:{signals,actions,pages:liveScreens,limit:12,
+     usage:"Use live with either signal or action. Omit index to append. Replace or removeLive by global zero-based index. Only Progress supports bar or ring. Load filament and Pick up require Home. Pause and Stop require Print. Leave space for the whole field."},
     panelLimits:profile.panels,menus:{Settings:Settings.slice(0,-1),Labs,Plugins},
     notes:["Menu order uses all zero-based indices once. Factory reset stays fixed.",
      "Stacked feed below 252 px needs 96 px height. Toolheads below 97 px need 68 px height.",
@@ -682,7 +877,7 @@ const FluidThemes = (() => {
     screens[k]=project.pages[k].map(({id,x,y,w,h,fill,ink,radius,opacity,size,headingUnits,order,pluginOrder,labsOrder})=>
      ({id,x,y,w,h,fill,ink,radius,opacity,size,headingUnits,order,pluginOrder,labsOrder}));
    const art=project.art;
-   return copy({bg:project.bg,accent:project.accent,screens,report,views:art?.views,
+   return copy({bg:project.bg,accent:project.accent,screens,report,live:(input.page?[input.page]:liveScreens).flatMap(k=>liveLayout(project,k)),views:art?.views,
     transition:art&&{style:art.transition,ms:art.ms},surfaces:art?.layers.map(({scene,kind,role,state,shape,effect})=>({scene,kind,role,state,shape,effect}))})
   }
   function differences(before,after){
@@ -705,6 +900,13 @@ const FluidThemes = (() => {
     for(const [panel,v] of Object.entries(after.art.views||{})){
      if(!prev.views?.[panel])record(panel,"panel","custom",false,true);
      for(const k of Object.keys(v))record(panel,"panel",k,(prev.views?.[panel]||viewStyle(panel))[k],v[k])
+    }
+    const showMetric=m=>m?[m.action?"Button":"Field",m.action||signals[m.source],m.ring?"ring":m.bar?"bar":"label",m.x,m.y,m.w,m.h,m.size,m.radius,m.fill,m.ink,m.opacity??100].join(" "):null;
+    const old=prev.design?.metrics||[],now=after.art.design?.metrics||[];
+    for(let i=0;i<Math.max(old.length,now.length);i++){
+     const a=old[i],b=now[i];
+     if(a&&a.page!==b?.page)record(a.page,"live "+i,"binding",showMetric(a),null);
+     if(b)record(b.page,"live "+i,"binding",a?.page===b.page?showMetric(a):null,showMetric(b))
     }
     for(const l of after.art.layers.slice(prev.layers.length))
      record(l.scene,l.role,"finish",null,[l.state,l.shape,l.effect,l.a,l.b,l.r].join(" "))
@@ -741,6 +943,23 @@ const FluidThemes = (() => {
       const key={Settings:"order",Labs:"labsOrder",Plugins:"pluginOrder"}[values.menu];
       next.pages.Settings.find(a=>a.id==="settings")[key]=[...values.indices];break
      }
+     case "live":
+     case "removeLive":{
+      const a=next.art??=artwork(),design=a.design??={},list=design.metrics??=[];
+      const {index,signal,action,format="label",...box}=values;
+      if(index!==undefined)expect(list[index]?.page===page,"Check live field index and screen");
+      if(op==="removeLive"){
+       list.splice(index,1);
+       if(!list.length){delete design.metrics;if(!Object.keys(design).length)delete a.design}
+       break
+      }
+      expect(!!signal!==!!action,"Choose one signal or built-in action");
+      const item={page,source:signal?signals.indexOf(signal):0,fill:"#20252b",ink:"#ffffff",size:0,radius:8,...box,
+       bar:format==="bar",...(format==="ring"?{ring:true}:{}),...(action?{action}:{})};
+      expect(validMetric(item),"Check live field dimensions, format and action screen");
+      list[index??list.length]=item;
+      break
+     }
      case "transition":{
       const a=next.art??=artwork();a.transition=values.style;
       if(values.ms)a.ms=values.ms;if(values.fps)a.fps=values.fps;break
@@ -756,6 +975,17 @@ const FluidThemes = (() => {
       expect(!a.layers.some(l=>l.scene===page&&l.kind==="skin"&&l.role===id&&l.state===state),"A finish already exists. Edit it in Studio.");
       a.layers.push({...layerArt(page),name:"MCP "+id,kind:"skin",role:id,state,shape,effect,a:primary,b:secondary,w:target.w,h:target.h,r:radius??target.radius});
       break
+     }
+    }
+   }
+   if(next.art?.design?.metrics){
+    const strict=edits.some(e=>e.op==="live");
+    for(const k of liveScreens){
+     const hidden=strict?[]:liveLayout(source,k).filter(m=>!m.slot).map(m=>JSON.stringify(source.art.design.metrics[m.index]));
+     for(const m of liveLayout(next,k))if(!m.slot){
+      const prior=hidden.indexOf(JSON.stringify(next.art.design.metrics[m.index]));
+      expect(prior>=0,"Make room for live fields on "+k+" · "+m.binding);
+      hidden.splice(prior,1)
      }
     }
    }
@@ -799,6 +1029,9 @@ const FluidThemes = (() => {
       const active="nav"+pages.indexOf(input.page);
       const regions=project.pages[input.page].map(({id,x,y,w,h,radius,fill,opacity},index)=>
        ({number:index+1,id,x,y,w,h,radius,fill:id===active||id==="head0"?project.accent:mix(fill,project.bg,opacity)}));
+      for(const m of liveLayout(project,input.page))if(m.slot){
+       regions.push({number:regions.length+1,id:"live "+m.index+" "+m.binding,x:m.slot[0],y:m.slot[1],w:m.w,h:m.h,radius:m.radius,fill:mix(m.fill,project.bg,m.opacity??100)})
+      }
       return {revision,page:input.page,background:project.bg,regions}
      }
      case "theme_audit":return {revision,...audit(input.proposal?review(input.proposal).project:current)};
@@ -855,10 +1088,12 @@ function studioConfig(format,executable,script){
   for(const l of a.layers){
    const start=p;
    u8(scenes.indexOf(l.scene),l.kind==="decor"?255:rows.findIndex(([page,r])=>l.scene===page&&l.role===r.id),
-      kinds.indexOf(l.kind),states.indexOf(l.state),drivers.indexOf(l.driver),l.frames,l.keys.length,0);
+      kinds.indexOf(l.kind),states.indexOf(l.state),drivers.indexOf(l.driver),l.frames,l.keys.length,+saverLoop(l));
    u16(l.x,l.y,l.w,l.h,l.duration,0);
-   for(const k of l.keys)u16(...k);
-   p=start+64;
+   for(const k of l.keys){
+    u16(...k.slice(0,4));if(saverLoop(l))u16(k[4]??100,k[5]??0)
+   }
+   p=start+(saverLoop(l)?80:64);
    for(let i=0;i<l.frames;i++){
     const frame=raster(l,i);
     for(let j=0;j<frame.length;j+=4){const red=frame[j];frame[j]=frame[j+2];frame[j+2]=red}
@@ -872,13 +1107,35 @@ function studioConfig(format,executable,script){
     bytes[start+2]|=1<<i;p=start+8+i*12;u8(v.x,v.y,+v.flip,v.radius);color(v.surface);color(v.edge)
    });
    p=start+92;
-   if(v2){bytes[start+5]=faces(a).length;bytes[start+6]=a.design?.heatGrid??0;for(const k of Object.keys(designLimits).slice(0,12))u8(a.design?.[k]??0)}
+   if(v2){bytes[start+5]=faces(a).length;bytes[start+6]=(a.design?.heatGrid??0)|(a.design?.hero?2:0);for(const k of Object.keys(designLimits).slice(0,12))u8(a.design?.[k]??0);if(a.design?.hero===2)bytes[start+103]|=2}
    if(composed(a.design)){
     bytes[start+7]=a.design.other?2:1;
     for(const k of Object.keys(parts))u8(a.design[k]??0);
     for(const k of orderKeys)u8(...(a.design[k]??[0,1,2,3,4,5]));
     for(const k of Object.keys(finish))u8(a.design[k]??0);
-    if(a.design.other)u16(...a.design.other)
+    if(a.design.other)u16(...a.design.other);
+    if(a.design.paint){bytes[start+7]+=2;a.design.paint.forEach(color);u8(0)}
+    if(a.design.sticker){bytes[start+7]+=2;a.design.sticker.forEach(color);u8(1)}
+   }
+   if(a.design?.nozzleNames)bytes[start+4]|=16;
+   if(a.design?.mutedTarget)bytes[start+4]|=32;
+   if(a.design?.pillTabs)bytes[start+4]|=64;
+   if(a.design?.tapBurst)bytes[start+4]|=128;
+   if(a.design?.springControls)bytes[start+4]|=4;
+   if(a.design?.jelly)bytes[start+4]|=2;
+   if(a.design?.fileAccent)bytes[start+4]|=1;
+   if(a.design?.readyTiles)bytes[start+6]|=64;
+   if(a.design?.smallUnits)bytes[start+6]|=32;
+   if(a.design?.particles)bytes[start+6]|=a.design.particles<<3;
+   if(a.design?.tiles){bytes[start+6]|=4;a.design.tiles.forEach(color)}
+   if(a.design?.surfaces){bytes[start+6]|=128;a.design.surfaces.forEach(color)}
+   if(a.design?.metrics){
+    bytes[start+3]=a.design.metrics.length;
+    for(const v of a.design.metrics){
+     u8(liveScreens.indexOf(v.page)+1,v.source,v.size,v.radius);u16(v.x,v.y,v.w,v.h);
+     if(v.action)bytes[start+4]|=8;
+     color(v.fill);color(v.ink);u8(+v.bar+2*(100-(v.opacity??100)),v.action?2+actions.indexOf(v.action):v.ring?1:0)
+    }
    }
    for(const f of faces(a)){
     const raw=atob(f.alpha),stride=cell(f);
@@ -893,7 +1150,42 @@ function studioConfig(format,executable,script){
   if(p!==bytes.length||p>2097152)throw Error("Invalid preview size");
   return bytes
  }
- return Object.freeze({usbPreview,assistant,art:artTools,readJSON,parse,profile:()=>copy(profile),upgradeLayout,migrate,importScreen,arrangeMotion,arrangePrint,compatibility,validPluginOrder,validLabsOrder,validOrder,create,validate,serialize,replaceColor,swapSlots,homeLayout,dock,rail,copyNavigation,mix,accent,contrastPlan,components:()=>JSON.parse(JSON.stringify(layout))});
+ function signalFocus(){
+  const d=signalExample(),design=d.art.design;
+  d.name="Signal Focus";
+  design.metrics=[];design.hero=2;
+  design.surfaces.fill("#1a1a1f",0,6);design.tiles.fill("#7cc4fa",6);
+  for(const r of d.pages.Home){
+   if(r.id==="feed"||r.id==="tool"){r.y=179;r.h=88;r.radius=20}
+   if(["nozzle","temperature","filament"].includes(r.id)||r.id.startsWith("head"))r.radius=18;
+  }
+  return d;
+ }
+ function signalExample(){
+  let d=create();
+  d.name="Signal";
+  d.bg="#111113";d.accent="#d4ff33";
+  for(const rows of Object.values(d.pages))for(const r of rows){
+   r.fill="#1a1a1f";r.ink="#f7f7f5";
+   if(["nozzle","temperature","filament"].includes(r.id))r.h=98;
+   if(r.id==="temperature"){r.fill="#f7f7f5";r.ink="#111113";r.radius=12}
+   if(r.id==="bed"){r.w=320;r.radius=20}
+  }
+  d.art=artwork();
+  d.art.design={
+   heading:5,chip:3,marker:3,spool:3,nozzleNames:1,mutedTarget:1,smallUnits:1,
+   labels:1,bounce:1,slide:1,jelly:1,springControls:1,tapBurst:1,particles:3,
+   shortcut:6,other:[388,274,84,42],settings:4,files:4,hero:1,readyTiles:1,
+   fileAccent:1,heatGrid:1,pillTabs:1,
+   paint:["#ffffff","#15151a","#d4ff33","#111113","#16161b"],sticker:["#d4ff33","#111113","#9bb61b","#d7dfe4","#111113"],
+   tiles:["#d4ff33","#b77bff","#f45b9a","#7cc4fa","#ff9f43","#f7f7f5","#ff9f43","#d4ff33","#7cc4fa","#f45b9a","#b77bff","#f7f7f5"],
+   surfaces:["#342837","#272635","#382132","#1b2c3b","#413423","#1f3525","#202024","#24242a"],
+   metrics:d.pages.Home.slice(0,3).map((r,i)=>({page:"Home",source:[2,3,7][i],x:r.x,y:176,w:r.w,h:32,
+   radius:10,fill:"#26262c",ink:["#d4ff33","#b77bff","#7cc4fa"][i],size:0,bar:i===0}))
+  };
+  return arrangeMotion(d,"wideZ");
+ }
+ return Object.freeze({signalExample,signalFocus,usbPreview,assistant,art:artTools,readJSON,parse,profile:()=>copy(profile),upgradeLayout,migrate,importScreen,arrangeMotion,arrangePrint,compatibility,validPluginOrder,validLabsOrder,validOrder,create,validate,serialize,replaceColor,swapSlots,homeLayout,dock,rail,copyNavigation,mix,accent,contrastPlan,components:()=>JSON.parse(JSON.stringify(layout))});
 })();
 if(typeof module!=="undefined"&&module.exports){
  module.exports=FluidThemes;
@@ -929,8 +1221,22 @@ async function runThemeMCP(argv){
   const zlib=require("node:zlib");
   const validColour=c=>typeof c==="string"&&/^#[a-f0-9]{6}$/i.test(c);
   const controls=profile.layout[map.page];
+  const count=Object.keys(controls||{}).length,seen=new Set();
+  function validRegion(b,i){
+   if(!b||typeof b.id!=="string")return false;
+   let key=b.id;
+   if(i<count){
+    if(!Object.hasOwn(controls,b.id))return false
+   }else{
+    const match=/^live ([0-9]|1[01]) (.+)$/.exec(b.id);
+    if(!match||![...FluidThemes.art.signals,...FluidThemes.art.actions].includes(match[2]))return false;
+    key="live "+match[1]
+   }
+   if(seen.has(key))return false;
+   seen.add(key);return true
+  }
   if(!Object.hasOwn(profile.layout,map.page)||!validColour(map.background)||!Array.isArray(map.regions)||
-     map.regions.length!==Object.keys(controls).length||map.regions.some(b=>!b||!Object.hasOwn(controls,b.id)||
+     map.regions.length<count||map.regions.length>count+12||map.regions.some((b,i)=>!validRegion(b,i)||
        !validColour(b.fill)||![b.x,b.y,b.w,b.h,b.radius].every(Number.isInteger)||
        b.x<0||b.y<0||b.w<16||b.h<16||b.x+b.w>480||b.y+b.h>320||b.radius<0||b.radius>Math.min(24,b.w/2,b.h/2)))
    throw Error("Invalid preview map");
